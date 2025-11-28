@@ -127,6 +127,16 @@
                         <input type="number" id="enemy-mdef" value="0" min="0" max="255">
                         <small>(Utilisé pour les Bâtons de combat)</small>
                     </div>
+                    <div class="input-group">
+                        <label for="enemy-resist">Résistance Élémentaire</label>
+                        <select id="enemy-resist">
+                            <option value="1">Normale (x1)</option>
+                            <option value="2">Faiblesse (x2)</option>
+                            <option value="0.5">Résistance (x0.5)</option>
+                            <option value="0">Immunité (x0)</option>
+                            <option value="-1">Absorption (x-1)</option>
+                        </select>
+                    </div>
                 </section>
 
                 <!-- DPS & Speed Section -->

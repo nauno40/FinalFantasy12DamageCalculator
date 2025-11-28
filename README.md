@@ -68,6 +68,14 @@ Les dégâts à mains nues dépendent de la Force.
 Dégâts = [ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+FORCE)/256]
 ```
 
+### 8. Dégâts Élémentaires
+Si une arme possède un élément (ex: Feu, Glace), un multiplicateur est appliqué selon la résistance de l'ennemi :
+-   **Faiblesse :** x2.0
+-   **Résistance :** x0.5
+-   **Immunité :** x0
+-   **Absorption :** x-1 (Soigne l'ennemi)
+-   **Normale :** x1.0
+
 ## Calcul du DPS (Dégâts Par Seconde)
 
 Le DPS est calculé sur la base d'un cycle d'attaque complet (Charge + Animation) et prend en compte les combos et les coups critiques.

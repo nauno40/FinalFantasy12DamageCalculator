@@ -7,9 +7,9 @@ const weaponData = {
         { name: "Épée ancienne (Ancient Sword)", attack: 35, combo: 5, ct: 35 },
         { name: "Lame de sang (Blood Sword)", attack: 41, combo: 5, ct: 35 },
         { name: "Lohengrin", attack: 47, combo: 5, ct: 35 },
-        { name: "Langue de feu (Flametongue)", attack: 53, combo: 5, ct: 35 },
-        { name: "Lame de démon (Demonsbane)", attack: 59, combo: 5, ct: 35 },
-        { name: "Marque de glace (Icebrand)", attack: 65, combo: 5, ct: 35 },
+        { name: "Langue de feu (Flametongue)", attack: 53, combo: 5, ct: 35, element: "fire" },
+        { name: "Lame de démon (Demonsbane)", attack: 59, combo: 5, ct: 35, element: "dark" },
+        { name: "Marque de glace (Icebrand)", attack: 65, combo: 5, ct: 35, element: "ice" },
         { name: "Épée de platine (Platinum Sword)", attack: 70, combo: 5, ct: 35 },
         { name: "Épée bâtarde (Bastard Sword)", attack: 75, combo: 5, ct: 35 },
         { name: "Épée de diamant (Diamond Sword)", attack: 80, combo: 5, ct: 35 },
@@ -26,9 +26,9 @@ const weaponData = {
         { name: "Justicière (Save the Queen)", attack: 100, combo: 7, ct: 35 },
         { name: "Ragnarok", attack: 109, combo: 7, ct: 35 },
         { name: "Ultima", attack: 118, combo: 7, ct: 35 },
-        { name: "Excalibur", attack: 128, combo: 7, ct: 35 },
+        { name: "Excalibur", attack: 128, combo: 7, ct: 35, element: "holy" },
         { name: "Tournesol", attack: 138, combo: 12, ct: 35 },
-        { name: "Lame de l'aube (Wyrmhero Blade)", attack: 130, combo: 80, ct: 99 }
+        { name: "Lame de l'aube (Wyrmhero Blade)", attack: 130, combo: 80, ct: 99, element: "holy" }
     ],
     "Katana": [
         { name: "Kotetsu", attack: 16, combo: 13, ct: 30 },
@@ -58,12 +58,12 @@ const weaponData = {
         { name: "Lance (Spear)", attack: 36, combo: 4, ct: 28 },
         { name: "Partisane (Partisan)", attack: 42, combo: 4, ct: 28 },
         { name: "Lance lourde (Heavy Lance)", attack: 48, combo: 4, ct: 28 },
-        { name: "Lance de foudre (Storm Spear)", attack: 54, combo: 4, ct: 28 },
+        { name: "Lance de foudre (Storm Spear)", attack: 54, combo: 4, ct: 28, element: "lightning" },
         { name: "Obélisque (Obelisk)", attack: 60, combo: 4, ct: 28 },
         { name: "Hallebarde (Halberd)", attack: 66, combo: 4, ct: 28 },
         { name: "Trident", attack: 72, combo: 4, ct: 28 },
-        { name: "Lance sacrée (Holy Lance)", attack: 78, combo: 4, ct: 28 },
-        { name: "Gungnir", attack: 84, combo: 4, ct: 28 },
+        { name: "Lance sacrée (Holy Lance)", attack: 78, combo: 4, ct: 28, element: "holy" },
+        { name: "Gungnir", attack: 84, combo: 4, ct: 28, element: "fire" },
         { name: "Moustache de dragon (Dragon Whisker)", attack: 91, combo: 4, ct: 28 },
         { name: "Lance du Zodiaque (Zodiac Spear)", attack: 141, combo: 4, ct: 28 }
     ],
@@ -73,7 +73,7 @@ const weaponData = {
         { name: "Bambou de combat (Battle Bamboo)", attack: 39, combo: 12, ct: 25 },
         { name: "Bâton de fer (Iron Pole)", attack: 51, combo: 12, ct: 25 },
         { name: "Bâton de Goku (Gokuu Pole)", attack: 63, combo: 12, ct: 25 },
-        { name: "Bâton de zéphyr (Zephyr Pole)", attack: 69, combo: 12, ct: 25 },
+        { name: "Bâton de zéphyr (Zephyr Pole)", attack: 69, combo: 12, ct: 25, element: "wind" },
         { name: "Bâton d'ivoire (Ivory Pole)", attack: 75, combo: 12, ct: 25 },
         { name: "Balai (Sweep)", attack: 81, combo: 12, ct: 25 },
         { name: "Moustache de baleine (Whale Whisker)", attack: 108, combo: 12, ct: 25 },
@@ -83,22 +83,22 @@ const weaponData = {
         { name: "Bâton (Rod)", attack: 30, combo: 0, ct: 30 },
         { name: "Bâton de serpent (Serpent Rod)", attack: 34, combo: 0, ct: 30 },
         { name: "Bâton de guérison (Healing Rod)", attack: 13, combo: 0, ct: 30 },
-        { name: "Bâton de terre (Gaia Rod)", attack: 38, combo: 0, ct: 30 },
+        { name: "Bâton de terre (Gaia Rod)", attack: 38, combo: 0, ct: 30, element: "earth" },
         { name: "Bâton de force (Power Rod)", attack: 44, combo: 0, ct: 30 },
         { name: "Bâton empyréen (Empyrean Rod)", attack: 50, combo: 0, ct: 30 },
-        { name: "Bâton sacré (Holy Rod)", attack: 53, combo: 0, ct: 30 },
+        { name: "Bâton sacré (Holy Rod)", attack: 53, combo: 0, ct: 30, element: "holy" },
         { name: "Bâton de la foi (Rod of Faith)", attack: 24, combo: 0, ct: 30 }
     ],
     "Staves": [
         { name: "Sceptre de chêne (Oak Staff)", attack: 18, combo: 0, ct: 34 },
         { name: "Sceptre de cerisier (Cherry Staff)", attack: 24, combo: 0, ct: 34 },
         { name: "Sceptre de sorcier (Wizard's Staff)", attack: 30, combo: 0, ct: 34 },
-        { name: "Sceptre de feu (Flame Staff)", attack: 33, combo: 0, ct: 34 },
-        { name: "Sceptre de foudre (Storm Staff)", attack: 33, combo: 0, ct: 34 },
-        { name: "Sceptre de glace (Glacial Staff)", attack: 33, combo: 0, ct: 34 },
+        { name: "Sceptre de feu (Flame Staff)", attack: 33, combo: 0, ct: 34, element: "fire" },
+        { name: "Sceptre de foudre (Storm Staff)", attack: 33, combo: 0, ct: 34, element: "lightning" },
+        { name: "Sceptre de glace (Glacial Staff)", attack: 33, combo: 0, ct: 34, element: "ice" },
         { name: "Sceptre d'or (Golden Staff)", attack: 48, combo: 0, ct: 34 },
         { name: "Sceptre de justice (Judicer's Staff)", attack: 48, combo: 0, ct: 34 },
-        { name: "Sceptre de nuage (Cloud Staff)", attack: 49, combo: 0, ct: 34 },
+        { name: "Sceptre de nuage (Cloud Staff)", attack: 49, combo: 0, ct: 34, element: "water" },
         { name: "Sceptre des sages (Staff of the Magi)", attack: 53, combo: 0, ct: 34 }
     ],
     "Axes": [
@@ -141,7 +141,7 @@ const weaponData = {
         { name: "Dague orichalque (Orichalcum Dirk)", attack: 59, combo: 7, ct: 22 },
         { name: "Dague de platine (Platinum Dagger)", attack: 66, combo: 7, ct: 22 },
         { name: "Zwill Crossblade", attack: 73, combo: 7, ct: 22 },
-        { name: "Shikari Nagasa", attack: 80, combo: 7, ct: 22 },
+        { name: "Shikari Nagasa", attack: 80, combo: 7, ct: 22, element: "water" },
         { name: "Mina", attack: 104, combo: 15, ct: 22 }
     ],
     "Measures": [
@@ -161,11 +161,11 @@ const weaponData = {
         { name: "Arc elfique (Elfin Bow)", attack: 43, crit: 5, ct: 36 },
         { name: "Arc de Loxley (Loxley Bow)", attack: 49, crit: 5, ct: 36 },
         { name: "Arc de pierre (Giant Stonebow)", attack: 55, crit: 5, ct: 36 },
-        { name: "Arc ardent (Burning Bow)", attack: 63, crit: 5, ct: 36 },
+        { name: "Arc ardent (Burning Bow)", attack: 63, crit: 5, ct: 36, element: "fire" },
         { name: "Arc de traître (Traitor's Bow)", attack: 82, crit: 5, ct: 36 },
         { name: "Arc Yoichi (Yoichi Bow)", attack: 89, crit: 5, ct: 36 },
-        { name: "Arc Perseus (Perseus Bow)", attack: 92, crit: 5, ct: 36 },
-        { name: "Arc d'Artémis (Artemis Bow)", attack: 94, crit: 5, ct: 36 },
+        { name: "Arc Perseus (Perseus Bow)", attack: 92, crit: 5, ct: 36, element: "ice" },
+        { name: "Arc d'Artémis (Artemis Bow)", attack: 94, crit: 5, ct: 36, element: "earth" },
         { name: "Sagittaire (Sagittarius)", attack: 97, crit: 5, ct: 36 },
         { name: "Dhanusha", attack: 109, crit: 20, ct: 36 },
         { name: "Moraine (Seitengrat)", attack: 224, crit: 25, ct: 10 }
@@ -189,9 +189,9 @@ const weaponData = {
         { name: "Ras Algethi", attack: 31, crit: 5, ct: 50 },
         { name: "Aldebaran", attack: 39, crit: 5, ct: 50 },
         { name: "Spica", attack: 46, crit: 5, ct: 50 },
-        { name: "Antares", attack: 54, crit: 5, ct: 50 },
-        { name: "Arcturus", attack: 62, crit: 5, ct: 50 },
-        { name: "Fomalhaut", attack: 70, crit: 5, ct: 50 },
+        { name: "Antares", attack: 54, crit: 5, ct: 50, element: "water" },
+        { name: "Arcturus", attack: 62, crit: 5, ct: 50, element: "wind" },
+        { name: "Fomalhaut", attack: 70, crit: 5, ct: 50, element: "dark" },
         { name: "Mithuna", attack: 66, crit: 10, ct: 50 }
     ],
     "Hand-bombs": [
@@ -286,8 +286,9 @@ function updateWeaponList() {
         weaponData[dataKey].forEach(weapon => {
             const option = document.createElement('option');
             option.value = weapon.attack;
-            option.textContent = `${weapon.name} (Atk: ${weapon.attack})`;
-            option.dataset.crit = weapon.crit || 0; // Store crit chance
+            option.textContent = `${weapon.name} (Atk: ${weapon.attack}${weapon.element ? ', ' + weapon.element : ''})`;
+            option.dataset.crit = weapon.crit || 0;
+            option.dataset.element = weapon.element || "";
             weaponSelect.appendChild(option);
         });
     }
@@ -362,7 +363,8 @@ function getCharacterStats() {
 function getEnemyStats() {
     return {
         def: parseInt(document.getElementById('enemy-def').value) || 0,
-        mdef: parseInt(document.getElementById('enemy-mdef').value) || 0
+        mdef: parseInt(document.getElementById('enemy-mdef').value) || 0,
+        resist: parseFloat(document.getElementById('enemy-resist').value) || 1
     };
 }
 
@@ -374,6 +376,7 @@ function getWeaponInfo() {
 
     const selectedOption = document.getElementById('weapon-select').options[document.getElementById('weapon-select').selectedIndex];
     const inherentCritChance = parseFloat(selectedOption.dataset.crit) || 0;
+    const element = selectedOption.dataset.element || null;
 
     // Unarmed Logic
     if (category === 'unarmed') {
@@ -391,9 +394,10 @@ function getWeaponInfo() {
         return {
             category,
             atk: unarmedAtk,
-            inherentCritChance: 5, // Base crit for unarmed is usually 5%
-            ct: 21, // Unarmed is faster (approx 21-24)
-            combo: 5 // Base combo
+            inherentCritChance: 5,
+            ct: 21,
+            combo: 5,
+            element: null
         };
     }
 
@@ -410,7 +414,7 @@ function getWeaponInfo() {
         }
     }
 
-    return { category, atk, inherentCritChance, ct, combo };
+    return { category, atk, inherentCritChance, ct, combo, element };
 }
 
 // --- Damage Formulas ---
@@ -519,6 +523,14 @@ function calculateBaseDamage(stats, enemy, weapon) {
     if (stats.isFullHp) multiplier *= 1.2;
     if (stats.isCriticalHp) multiplier *= 2.0;
 
+    // Elemental Multiplier
+    if (weapon.element) {
+        multiplier *= enemy.resist;
+        if (enemy.resist !== 1) {
+            result.formula += ` [x${enemy.resist} Element]`;
+        }
+    }
+
     return {
         min: result.min,
         max: result.max,
@@ -625,6 +637,7 @@ document.getElementById('swiftness').addEventListener('change', calculateDamage)
 document.getElementById('haste').addEventListener('change', calculateDamage);
 document.getElementById('genji').addEventListener('change', calculateDamage);
 document.getElementById('brawler').addEventListener('change', calculateDamage);
+document.getElementById('enemy-resist').addEventListener('change', calculateDamage);
 
 // Initial calculation
 calculateDamage();
