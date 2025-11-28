@@ -26,6 +26,7 @@ Dégâts = [ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+FORCE)/256]
 
 ### 2. Katanas, Bâtons de combat
 Les Katanas utilisent la Force et la Magie. Les Bâtons de combat ciblent la Défense Magique.
+
 **Katanas :**
 ```
 Dégâts = [ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+MAGIE)/256]
@@ -57,6 +58,14 @@ Dégâts = [ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+VITESSE)/218]
 Ces armes ignorent la défense et font des dégâts fixes (carré de l'attaque).
 ```
 Dégâts = [ATK x ALÉATOIRE(1~1.125)]^2
+```
+
+### 7. Mains Nues (Unarmed)
+Les dégâts à mains nues dépendent de la Force.
+**Sans Bagarreur (Brawler) :** `ATK = 11`
+**Avec Bagarreur (Brawler) :** `ATK = (Niveau + Force) / 2`
+```
+Dégâts = [ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+FORCE)/256]
 ```
 
 ## Calcul du DPS (Dégâts Par Seconde)

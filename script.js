@@ -338,248 +338,293 @@ weaponCategory.addEventListener('change', () => {
 ammoSelect.addEventListener('change', calculateDamage);
 
 // Add event listeners to all inputs
+// Event listeners are handled at the end of the file
+
+// --- Data Retrieval ---
+function getCharacterStats() {
+    return {
+        level: parseInt(document.getElementById('level').value) || 1,
+        str: parseInt(document.getElementById('strength').value) || 1,
+        mag: parseInt(document.getElementById('magick').value) || 1,
+        vit: parseInt(document.getElementById('vitality').value) || 1,
+        spd: parseInt(document.getElementById('speed').value) || 1,
+        isBerserk: document.getElementById('berserk').checked,
+        isBravery: document.getElementById('bravery').checked,
+        isFullHp: document.getElementById('fullhp').checked,
+        isCriticalHp: document.getElementById('criticalhp').checked,
+        isBrawler: document.getElementById('brawler').checked,
+        isHaste: document.getElementById('haste').checked,
+        hasGenji: document.getElementById('genji').checked,
+        swiftness: parseInt(document.getElementById('swiftness').value) || 0
+    };
+}
+
+function getEnemyStats() {
+    return {
+        def: parseInt(document.getElementById('enemy-def').value) || 0,
+        mdef: parseInt(document.getElementById('enemy-mdef').value) || 0
+    };
+}
+
+function getWeaponInfo() {
+    const category = document.getElementById('weapon-category').value;
+    const baseAtk = parseInt(document.getElementById('weapon-attack').value) || 0;
+    const ammoAtk = parseInt(document.getElementById('ammo-select').value) || 0;
+    const atk = baseAtk + ammoAtk;
+
+    const selectedOption = document.getElementById('weapon-select').options[document.getElementById('weapon-select').selectedIndex];
+    const inherentCritChance = parseFloat(selectedOption.dataset.crit) || 0;
+
+    // Unarmed Logic
+    if (category === 'unarmed') {
+        const level = parseInt(document.getElementById('level').value) || 1;
+        const str = parseInt(document.getElementById('strength').value) || 1;
+        const isBrawler = document.getElementById('brawler').checked;
+
+        // Base Unarmed Attack
+        let unarmedAtk = 11;
+        if (isBrawler) {
+            unarmedAtk = (level + str) / 2;
+        }
+
+        // Override atk
+        return {
+            category,
+            atk: unarmedAtk,
+            inherentCritChance: 5, // Base crit for unarmed is usually 5%
+            ct: 21, // Unarmed is faster (approx 21-24)
+            combo: 5 // Base combo
+        };
+    }
+
+    // Find weapon data for CT and Combo
+    let ct = 35;
+    let combo = 5;
+    const dataKey = categoryMap[category];
+    if (dataKey && weaponData[dataKey]) {
+        // Try to match by attack value (legacy behavior)
+        const weapon = weaponData[dataKey].find(w => w.attack === baseAtk);
+        if (weapon) {
+            ct = weapon.ct || 35;
+            combo = weapon.combo || 0;
+        }
+    }
+
+    return { category, atk, inherentCritChance, ct, combo };
+}
+
+// --- Damage Formulas ---
+const DamageFormulas = {
+    meleeStr: (atk, def, str, lvl) => {
+        // Swords, Greatswords, Spears, Crossbows
+        const minAtk = (atk * 1) - def;
+        const maxAtk = (atk * 1.125) - def;
+        const statBonus = 1 + (str * (lvl + str) / 256);
+        return {
+            min: Math.max(1, minAtk) * statBonus,
+            max: Math.max(1, maxAtk) * statBonus,
+            formula: "[ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+FORCE)/256]"
+        };
+    },
+    meleePole: (atk, mdef, str, lvl) => {
+        // Poles
+        const minAtk = (atk * 1) - mdef;
+        const maxAtk = (atk * 1.125) - mdef;
+        const statBonus = 1 + (str * (lvl + str) / 256);
+        return {
+            min: Math.max(1, minAtk) * statBonus,
+            max: Math.max(1, maxAtk) * statBonus,
+            formula: "[ATK x ALÉATOIRE(1~1.125) - DEF MAG] x [1 + FORCE x (Niv+FORCE)/256]"
+        };
+    },
+    meleeMag: (atk, def, mag, lvl) => {
+        // Maces, Rods, Staves
+        const minAtk = (atk * 1) - def;
+        const maxAtk = (atk * 1.125) - def;
+        const statBonus = 1 + (mag * (lvl + mag) / 256);
+        return {
+            min: Math.max(1, minAtk) * statBonus,
+            max: Math.max(1, maxAtk) * statBonus,
+            formula: "[ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + MAGIE x (Niv+MAGIE)/256]"
+        };
+    },
+    meleeVit: (atk, def, vit, lvl) => {
+        // Axes, Hammers, Hand-bombs
+        const minAtk = (atk * 0) - def;
+        const maxAtk = (atk * 1.111) - def;
+        const statBonus = 1 + (vit * (lvl + vit) / 128);
+        return {
+            min: Math.max(0, minAtk) * statBonus,
+            max: Math.max(1, maxAtk) * statBonus,
+            formula: "[ATK x ALÉATOIRE(0~1.111) - DEF] x [1 + VIGUEUR x (Niv+VIGUEUR)/128]"
+        };
+    },
+    meleeKatana: (atk, def, str, mag, lvl) => {
+        // Katana
+        const minAtk = (atk * 1) - def;
+        const maxAtk = (atk * 1.125) - def;
+        const statBonus = 1 + (str * (lvl + mag) / 256);
+        return {
+            min: Math.max(1, minAtk) * statBonus,
+            max: Math.max(1, maxAtk) * statBonus,
+            formula: "[ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+MAGIE)/256]"
+        };
+    },
+    meleeSpd: (atk, def, str, spd, lvl) => {
+        // Daggers, Ninja Swords, Bows
+        const minAtk = (atk * 1) - def;
+        const maxAtk = (atk * 1.125) - def;
+        const statBonus = 1 + (str * (lvl + spd) / 218);
+        return {
+            min: Math.max(1, minAtk) * statBonus,
+            max: Math.max(1, maxAtk) * statBonus,
+            formula: "[ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+VITESSE)/218]"
+        };
+    },
+    rangedFixed: (atk) => {
+        // Guns, Measures
+        const minAtk = (atk * 1);
+        const maxAtk = (atk * 1.125);
+        return {
+            min: minAtk * minAtk,
+            max: maxAtk * maxAtk,
+            formula: "[ATK x ALÉATOIRE(1~1.125)]^2 (Ignore la Défense)"
+        };
+    }
+};
+
+function calculateBaseDamage(stats, enemy, weapon) {
+    let result = { min: 0, max: 0, formula: "" };
+
+    if (['sword', 'greatsword', 'spear', 'crossbow', 'unarmed'].includes(weapon.category)) {
+        result = DamageFormulas.meleeStr(weapon.atk, enemy.def, stats.str, stats.level);
+    } else if (weapon.category === 'pole') {
+        result = DamageFormulas.meleePole(weapon.atk, enemy.mdef, stats.str, stats.level);
+    } else if (['mace', 'rod', 'staff'].includes(weapon.category)) {
+        result = DamageFormulas.meleeMag(weapon.atk, enemy.def, stats.mag, stats.level);
+    } else if (['axe', 'hammer', 'handbomb'].includes(weapon.category)) {
+        result = DamageFormulas.meleeVit(weapon.atk, enemy.def, stats.vit, stats.level);
+    } else if (weapon.category === 'katana') {
+        result = DamageFormulas.meleeKatana(weapon.atk, enemy.def, stats.str, stats.mag, stats.level);
+    } else if (['dagger', 'ninja', 'bow'].includes(weapon.category)) {
+        result = DamageFormulas.meleeSpd(weapon.atk, enemy.def, stats.str, stats.spd, stats.level);
+    } else if (['gun', 'measure'].includes(weapon.category)) {
+        result = DamageFormulas.rangedFixed(weapon.atk);
+    }
+
+    // Apply Multipliers
+    let multiplier = 1;
+    if (stats.isBerserk) multiplier *= 1.5;
+    if (stats.isBravery) multiplier *= 1.3;
+    if (stats.isFullHp) multiplier *= 1.2;
+    if (stats.isCriticalHp) multiplier *= 2.0;
+
+    return {
+        min: result.min,
+        max: result.max,
+        avg: (result.min + result.max) / 2,
+        multiplier: multiplier,
+        formula: result.formula
+    };
+}
+
+// --- DPS Calculation ---
+function calculateDPSMetrics(baseDmg, weapon, stats) {
+    // 1. Charge Time
+    // Formula: CT_Seconds = BaseCT / (Speed / 10 + 10) * 3
+    let chargeTime = (weapon.ct / (stats.spd / 10 + 10)) * 3;
+
+    // Swiftness
+    if (stats.swiftness === 1) chargeTime *= 0.9;
+    if (stats.swiftness === 2) chargeTime *= 0.8;
+    if (stats.swiftness === 3) chargeTime *= 0.7;
+
+    // Haste & Berserk
+    if (stats.isHaste) chargeTime *= 0.66;
+    if (stats.isBerserk) chargeTime *= 0.5;
+
+    // 2. Animation Time
+    let animationTime = 1.2; // Standard Melee
+    if (['bow', 'crossbow', 'gun', 'handbomb'].includes(weapon.category)) {
+        animationTime = 1.6; // Standard Ranged
+    } else if (['dagger', 'ninja'].includes(weapon.category)) {
+        animationTime = 1.0; // Fast
+    }
+
+    const cycleTime = chargeTime + animationTime;
+
+    // 3. Combo Rate
+    let comboRate = weapon.combo;
+    if (stats.hasGenji) comboRate *= 1.8;
+    if (stats.isCriticalHp) comboRate += 20;
+    comboRate = Math.min(comboRate, 100);
+
+    // 4. Average Hits
+    let avgHits = 1;
+    if (comboRate > 0) {
+        avgHits += (comboRate / 100) * 1.8;
+    }
+
+    // 5. DPS
+    // Apply inherent crit multiplier to average damage for DPS
+    // Factor: 1 + (CritChance% * 1.0)
+    const dpsMultiplier = baseDmg.multiplier * (1 + (weapon.inherentCritChance / 100));
+    const dpsAvgDmg = baseDmg.avg * dpsMultiplier;
+
+    const dps = (dpsAvgDmg * avgHits) / cycleTime;
+
+    return {
+        dps: dps,
+        chargeTime: chargeTime,
+        cycleTime: cycleTime,
+        avgHits: avgHits
+    };
+}
+
+// --- Main Orchestrator ---
+function calculateDamage() {
+    const stats = getCharacterStats();
+    const enemy = getEnemyStats();
+    const weapon = getWeaponInfo();
+    const isCriticalHit = document.getElementById('critical-hit').checked;
+
+    // 1. Calculate Base Damage
+    const baseDmg = calculateBaseDamage(stats, enemy, weapon);
+
+    // 2. Calculate Display Damage (Single Hit)
+    // Apply multiplier + optional critical hit (checkbox)
+    let displayMultiplier = baseDmg.multiplier;
+    if (isCriticalHit) displayMultiplier *= 2.0;
+
+    const displayMin = baseDmg.min * displayMultiplier;
+    const displayMax = baseDmg.max * displayMultiplier;
+    const displayAvg = (displayMin + displayMax) / 2;
+
+    // 3. Calculate DPS Metrics
+    const dpsMetrics = calculateDPSMetrics(baseDmg, weapon, stats);
+
+    // 4. Update UI
+    document.getElementById('dmg-min').textContent = Math.floor(displayMin).toLocaleString();
+    document.getElementById('dmg-max').textContent = Math.floor(displayMax).toLocaleString();
+    document.getElementById('dmg-avg').textContent = Math.floor(displayAvg).toLocaleString();
+    document.getElementById('formula-text').textContent = baseDmg.formula;
+
+    document.getElementById('dps-value').textContent = Math.floor(dpsMetrics.dps).toLocaleString();
+    document.getElementById('charge-time').textContent = dpsMetrics.chargeTime.toFixed(2) + 's';
+    document.getElementById('cycle-time').textContent = dpsMetrics.cycleTime.toFixed(2) + 's';
+    document.getElementById('avg-hits').textContent = dpsMetrics.avgHits.toFixed(2);
+}
+
+// --- Event Listeners ---
 const inputs = document.querySelectorAll('input, select');
 inputs.forEach(input => {
     input.addEventListener('input', calculateDamage);
     input.addEventListener('change', calculateDamage);
 });
-
-function calculateDamage() {
-    const level = parseInt(document.getElementById('level').value) || 1;
-    const str = parseInt(document.getElementById('strength').value) || 1;
-    const mag = parseInt(document.getElementById('magick').value) || 1;
-    const vit = parseInt(document.getElementById('vitality').value) || 1;
-    const spd = parseInt(document.getElementById('speed').value) || 1;
-    let atk = parseInt(document.getElementById('weapon-attack').value) || 0;
-    const ammoAtk = parseInt(document.getElementById('ammo-select').value) || 0;
-
-    // Add ammo attack to base attack
-    atk += ammoAtk;
-
-    const def = parseInt(document.getElementById('enemy-def').value) || 0;
-    const mdef = parseInt(document.getElementById('enemy-mdef').value) || 0;
-
-    const category = document.getElementById('weapon-category').value;
-
-    const isBerserk = document.getElementById('berserk').checked;
-    const isBravery = document.getElementById('bravery').checked;
-    const isFullHp = document.getElementById('fullhp').checked;
-    const isCriticalHp = document.getElementById('criticalhp').checked;
-    const isCriticalHit = document.getElementById('critical-hit').checked;
-
-    let minDmg = 0;
-    let maxDmg = 0;
-    let avgDmg = 0;
-    let formulaText = "";
-
-    // Multipliers
-    let multiplier = 1;
-    if (isBerserk) multiplier *= 1.5;
-    if (isBravery) multiplier *= 1.3;
-    if (isFullHp) multiplier *= 1.2;
-    if (isCriticalHp) multiplier *= 2.0;
-
-    // Helper for random range
-    // Most weapons: 1 to 1.125
-    // Axes/Hammers/Hand-bombs: 0 to 1.111
-
-    if (['sword', 'greatsword', 'spear', 'crossbow'].includes(category)) {
-        // Swords, Greatswords, Spears, Crossbows
-        // DMG = [ATK x RANDOM(1~1.125) - DEF] x [1 + STR x (Lv+STR)/256]
-        formulaText = "[ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+FORCE)/256]";
-
-        const statBonus = 1 + (str * (level + str) / 256);
-
-        const minAtk = (atk * 1) - def;
-        const maxAtk = (atk * 1.125) - def;
-
-        minDmg = Math.max(1, minAtk) * statBonus;
-        maxDmg = Math.max(1, maxAtk) * statBonus;
-
-    } else if (category === 'pole') {
-        // Poles
-        // DMG = [ATK x RANDOM(1~1.125) - MDEF] x [1 + STR x (Lv+STR)/256]
-        formulaText = "[ATK x ALÉATOIRE(1~1.125) - DEF MAG] x [1 + FORCE x (Niv+FORCE)/256]";
-
-        const statBonus = 1 + (str * (level + str) / 256);
-
-        const minAtk = (atk * 1) - mdef;
-        const maxAtk = (atk * 1.125) - mdef;
-
-        minDmg = Math.max(1, minAtk) * statBonus;
-        maxDmg = Math.max(1, maxAtk) * statBonus;
-
-    } else if (['mace', 'rod', 'staff'].includes(category)) {
-        // Maces, Rods, Staves
-        // DMG = [ATK x RANDOM(1~1.125) - DEF] x [1 + MAG x (Lv+MAG)/256]
-        formulaText = "[ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + MAGIE x (Niv+MAGIE)/256]";
-
-        const statBonus = 1 + (mag * (level + mag) / 256);
-
-        const minAtk = (atk * 1) - def;
-        const maxAtk = (atk * 1.125) - def;
-
-        minDmg = Math.max(1, minAtk) * statBonus;
-        maxDmg = Math.max(1, maxAtk) * statBonus;
-
-    } else if (['axe', 'hammer', 'handbomb'].includes(category)) {
-        // Axes, Hammers, Hand-bombs
-        // DMG = [ATK x RANDOM(0~1.111) - DEF] x [1 + VIT x (Lv+VIT)/128]
-        formulaText = "[ATK x ALÉATOIRE(0~1.111) - DEF] x [1 + VIGUEUR x (Niv+VIGUEUR)/128]";
-
-        const statBonus = 1 + (vit * (level + vit) / 128);
-
-        const minAtk = (atk * 0) - def; // Can be 0 or negative
-        const maxAtk = (atk * 1.111) - def;
-
-        minDmg = Math.max(0, minAtk) * statBonus; // Axes can do 0 damage
-        maxDmg = Math.max(1, maxAtk) * statBonus;
-
-    } else if (category === 'katana') {
-        // Katana
-        // DMG = [ATK x RANDOM(1~1.125) - DEF] x [1 + STR x (Lv+MAG)/256]
-        formulaText = "[ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+MAGIE)/256]";
-
-        const statBonus = 1 + (str * (level + mag) / 256);
-
-        const minAtk = (atk * 1) - def;
-        const maxAtk = (atk * 1.125) - def;
-
-        minDmg = Math.max(1, minAtk) * statBonus;
-        maxDmg = Math.max(1, maxAtk) * statBonus;
-
-    } else if (['dagger', 'ninja', 'bow'].includes(category)) {
-        // Daggers, Ninja Swords, Bows
-        // DMG = [ATK x RANDOM(1~1.125) - DEF] x [1 + STR x (Lv+SPD)/218]
-        formulaText = "[ATK x ALÉATOIRE(1~1.125) - DEF] x [1 + FORCE x (Niv+VITESSE)/218]";
-
-        const statBonus = 1 + (str * (level + spd) / 218);
-
-        const minAtk = (atk * 1) - def;
-        const maxAtk = (atk * 1.125) - def;
-
-        minDmg = Math.max(1, minAtk) * statBonus;
-        maxDmg = Math.max(1, maxAtk) * statBonus;
-
-    } else if (['gun', 'measure'].includes(category)) {
-        // Guns, Measures
-        // DMG = [ATK x RANDOM(1~1.125)]^2
-        formulaText = "[ATK x ALÉATOIRE(1~1.125)]^2 (Ignore la Défense)";
-
-        // Guns don't use stat bonus (effectively 1)
-
-        const minAtk = (atk * 1);
-        const maxAtk = (atk * 1.125);
-
-        minDmg = minAtk * minAtk;
-        maxDmg = maxAtk * maxAtk;
-    }
-
-    // Apply multipliers
-    // Apply multipliers for Display Damage (Single Hit)
-    let displayMultiplier = multiplier;
-    if (isCriticalHit) displayMultiplier *= 2.0; // Checkbox only affects display
-
-    let displayMinDmg = minDmg * displayMultiplier;
-    let displayMaxDmg = maxDmg * displayMultiplier;
-    let displayAvgDmg = (displayMinDmg + displayMaxDmg) / 2;
-
-    // Apply multipliers for DPS Damage (Sustained)
-    // DPS uses inherent crit chance, ignoring the checkbox state for "forced crit"
-    const selectedOption = document.getElementById('weapon-select').options[document.getElementById('weapon-select').selectedIndex];
-    const inherentCritChance = parseFloat(selectedOption.dataset.crit) || 0;
-
-    // Average Crit Factor: 1 + (CritChance% * 1.0) -> Crit deals double damage (+100%)
-    // So if 5% crit, factor is 1 + 0.05 = 1.05
-    let dpsMultiplier = multiplier * (1 + (inherentCritChance / 100));
-
-    let dpsAvgDmg = ((minDmg + maxDmg) / 2) * dpsMultiplier;
-
-    // Display results (Single Hit)
-    document.getElementById('dmg-min').textContent = Math.floor(displayMinDmg).toLocaleString();
-    document.getElementById('dmg-max').textContent = Math.floor(displayMaxDmg).toLocaleString();
-    document.getElementById('dmg-avg').textContent = Math.floor(displayAvgDmg).toLocaleString();
-    document.getElementById('formula-text').textContent = formulaText;
-
-    // DPS Calculation uses dpsAvgDmg
-    calculateDPS(dpsAvgDmg, category, isBerserk, isCriticalHp);
-}
-
-function calculateDPS(avgDamage, category, isBerserk, isCriticalHp) {
-    // 1. Get Speed Factors
-    const spd = parseInt(document.getElementById('speed').value) || 1;
-    const swiftness = parseInt(document.getElementById('swiftness').value) || 0;
-    const isHaste = document.getElementById('haste').checked;
-    const hasGenji = document.getElementById('genji').checked;
-
-    // 2. Get Weapon CT and Combo
-    let weaponCT = 35; // Default
-    let weaponCombo = 5; // Default
-
-    // Find selected weapon data
-    const selectedAttack = parseInt(document.getElementById('weapon-attack').value);
-    const dataKey = categoryMap[category];
-    if (dataKey && weaponData[dataKey]) {
-        const weapon = weaponData[dataKey].find(w => w.attack === selectedAttack);
-        if (weapon) {
-            weaponCT = weapon.ct || 35;
-            weaponCombo = weapon.combo || 0;
-        }
-    }
-
-    // 3. Calculate Charge Time (Approximation)
-    // Formula: CT_Seconds = BaseCT / (Speed / 10 + 10) * 3
-    let chargeTime = (weaponCT / (spd / 10 + 10)) * 3;
-
-    // Apply Swiftness (Reduce CT by ~10% per rank)
-    if (swiftness === 1) chargeTime *= 0.9;
-    if (swiftness === 2) chargeTime *= 0.8;
-    if (swiftness === 3) chargeTime *= 0.7; // Approximation
-
-    // Apply Haste (x0.66 time)
-    if (isHaste) chargeTime *= 0.66;
-
-    // Apply Berserk (x0.5 time)
-    if (isBerserk) chargeTime *= 0.5;
-
-    // 4. Calculate Animation Time
-    let animationTime = 1.2; // Standard Melee
-    if (['bow', 'crossbow', 'gun', 'handbomb'].includes(category)) {
-        animationTime = 1.6; // Standard Ranged
-    }
-    // Daggers/Ninja Swords are faster
-    if (['dagger', 'ninja'].includes(category)) {
-        animationTime = 1.0;
-    }
-
-    const cycleTime = chargeTime + animationTime;
-
-    // 5. Calculate Average Hits (Combo)
-    let comboRate = weaponCombo;
-    if (hasGenji) comboRate *= 1.8; // Genji Gloves boost
-    if (isCriticalHp) comboRate += 20; // Critical HP boosts combo chance significantly
-
-    // Cap combo rate
-    comboRate = Math.min(comboRate, 100);
-
-    // Avg Hits Formula (Simplified): 1 + (Combo% / 100) * 2
-    // Real formula is complex, this approximates the extra hits
-    let avgHits = 1;
-    if (comboRate > 0) {
-        avgHits += (comboRate / 100) * 1.8; // Avg ~2.8 hits at 100% combo
-    }
-
-    // 6. Calculate DPS
-    const dps = (avgDamage * avgHits) / cycleTime;
-
-    // Display DPS Metrics
-    document.getElementById('dps-value').textContent = Math.floor(dps).toLocaleString();
-    document.getElementById('charge-time').textContent = chargeTime.toFixed(2) + 's';
-    document.getElementById('cycle-time').textContent = cycleTime.toFixed(2) + 's';
-    document.getElementById('avg-hits').textContent = avgHits.toFixed(2);
-}
-
-// Add listeners for new inputs
 document.getElementById('swiftness').addEventListener('change', calculateDamage);
 document.getElementById('haste').addEventListener('change', calculateDamage);
 document.getElementById('genji').addEventListener('change', calculateDamage);
+document.getElementById('brawler').addEventListener('change', calculateDamage);
+
+// Initial calculation
+calculateDamage();
