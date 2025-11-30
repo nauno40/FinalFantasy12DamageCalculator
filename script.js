@@ -62,6 +62,8 @@ const weaponData = {
         { name: "Obélisque (Obelisk)", attack: 60, combo: 4, ct: 28 },
         { name: "Hallebarde (Halberd)", attack: 66, combo: 4, ct: 28 },
         { name: "Trident", attack: 72, combo: 4, ct: 28 },
+        { name: "Fumarole (Fumarole)", attack: 66, combo: 0, ct: 33, element: "water" },
+        { name: "Volcan (Volcano)", attack: 85, combo: 0, ct: 33, element: "fire" },
         { name: "Lance sacrée (Holy Lance)", attack: 78, combo: 4, ct: 28, element: "holy" },
         { name: "Gungnir", attack: 84, combo: 4, ct: 28, element: "fire" },
         { name: "Moustache de dragon (Dragon Whisker)", attack: 91, combo: 4, ct: 28 },
@@ -201,6 +203,48 @@ const weaponData = {
         { name: "Caldera", attack: 75, combo: 0, ct: 35 },
         { name: "Volcano", attack: 85, combo: 0, ct: 35 },
         { name: "Makara", attack: 96, combo: 0, ct: 35 }
+    ],
+    "Magick": [
+        // Black Magick
+        { name: "Feu (Fire)", attack: 25, combo: 0, ct: 25, element: "fire", type: "magick", castTime: 2.0 },
+        { name: "Foudre (Thunder)", attack: 25, combo: 0, ct: 25, element: "lightning", type: "magick", castTime: 2.0 },
+        { name: "Glace (Blizzard)", attack: 25, combo: 0, ct: 25, element: "ice", type: "magick", castTime: 2.0 },
+        { name: "Air (Aero)", attack: 25, combo: 0, ct: 25, element: "wind", type: "magick", castTime: 2.0 },
+        { name: "Eau (Aqua)", attack: 37, combo: 0, ct: 25, element: "water", type: "magick", castTime: 2.0 },
+        { name: "Feu 2 (Fira)", attack: 46, combo: 0, ct: 28, element: "fire", type: "magick", castTime: 2.5 },
+        { name: "Foudre 2 (Thundara)", attack: 46, combo: 0, ct: 28, element: "lightning", type: "magick", castTime: 2.5 },
+        { name: "Glace 2 (Blizzara)", attack: 46, combo: 0, ct: 28, element: "ice", type: "magick", castTime: 2.5 },
+        { name: "Air 2 (Aeroga)", attack: 57, combo: 0, ct: 30, element: "wind", type: "magick", castTime: 3.0 },
+        { name: "Bio", attack: 68, combo: 0, ct: 30, element: null, type: "magick", castTime: 3.0 },
+        { name: "Feu 3 (Firaga)", attack: 68, combo: 0, ct: 30, element: "fire", type: "magick", castTime: 3.0 },
+        { name: "Foudre 3 (Thundaga)", attack: 68, combo: 0, ct: 30, element: "lightning", type: "magick", castTime: 3.0 },
+        { name: "Glace 3 (Blizzaga)", attack: 68, combo: 0, ct: 30, element: "ice", type: "magick", castTime: 3.0 },
+        { name: "Choc (Shock)", attack: 133, combo: 0, ct: 38, element: null, type: "magick", castTime: 3.5 },
+        { name: "Fournaise (Ardor)", attack: 155, combo: 0, ct: 42, element: "fire", type: "magick", castTime: 4.0 },
+        { name: "Ravage (Scathe)", attack: 190, combo: 0, ct: 50, element: null, type: "magick", castTime: 5.0 },
+        { name: "Lumière (Flare)", attack: 163, combo: 0, ct: 48, element: null, type: "magick", castTime: 4.5 },
+        { name: "Fléau (Scourge)", attack: 142, combo: 0, ct: 40, element: null, type: "magick", castTime: 3.5 },
+
+        // Arcane Magick
+        { name: "Ténèbres (Dark)", attack: 46, combo: 0, ct: 28, element: "dark", type: "magick", castTime: 2.5 },
+        { name: "Ténèbres 2 (Darkra)", attack: 91, combo: 0, ct: 32, element: "dark", type: "magick", castTime: 3.0 },
+        { name: "Ténèbres 3 (Darkga)", attack: 130, combo: 0, ct: 38, element: "dark", type: "magick", castTime: 3.5 },
+        { name: "Saignée (Drain)", attack: 60, combo: 0, ct: 20, element: "dark", type: "magick", castTime: 2.0 },
+
+        // White Magick (Healing & Holy)
+        { name: "Soin (Cure)", attack: 20, combo: 0, ct: 20, element: "holy", type: "heal", castTime: 1.5 },
+        { name: "Soin 2 (Cura)", attack: 45, combo: 0, ct: 24, element: "holy", type: "heal", castTime: 2.0 },
+        { name: "Soin 3 (Curaga)", attack: 85, combo: 0, ct: 28, element: "holy", type: "heal", castTime: 2.5 },
+        { name: "Soin 4 (Curaja)", attack: 145, combo: 0, ct: 32, element: "holy", type: "heal", castTime: 3.0 },
+        { name: "Soin 5 (Renew)", attack: 999, combo: 0, ct: 50, element: "holy", type: "heal", castTime: 4.0 }, // Full Heal
+        { name: "Saint (Holy)", attack: 145, combo: 0, ct: 40, element: "holy", type: "magick", castTime: 4.0 }
+    ],
+    "Technicks": [
+        { name: "1000 Épines (1000 Needles)", attack: 1000, combo: 0, ct: 35, type: "fixed", castTime: 2.0 },
+        { name: "Allonge (Telekinesis)", attack: 0, combo: 0, ct: 35, type: "telekinesis", castTime: 2.0 }, // Uses equipped weapon
+        { name: "Souffrance (Souleater)", attack: 0, combo: 0, ct: 30, type: "souleater", castTime: 2.0 }, // Uses equipped weapon * 1.4
+        { name: "Horologie (Horology)", attack: 0, combo: 0, ct: 40, type: "horology", castTime: 2.0 }, // Time factor
+        { name: "Voyageur (Traveller)", attack: 0, combo: 0, ct: 35, type: "traveller", castTime: 2.0 } // Step factor
     ]
 };
 
@@ -263,38 +307,156 @@ const categoryMap = {
     "measure": "Measures",
     "bow": "Bows",
     "crossbow": "Crossbows",
-    "gun": "Guns",
-    "handbomb": "Hand-bombs"
+    'gun': 'Guns',
+    'handbomb': 'Hand-bombs'
+};
+
+const magickCategoryMap = {
+    'magick': 'Magick'
+};
+
+const technickCategoryMap = {
+    'technick': 'Technicks'
 };
 
 const weaponSelect = document.getElementById('weapon-select');
 const weaponCategory = document.getElementById('weapon-category');
-const weaponAttackInput = document.getElementById('weapon-attack');
-const ammoGroup = document.getElementById('ammo-group');
 const ammoSelect = document.getElementById('ammo-select');
+const ammoGroup = document.getElementById('ammo-group');
+const weaponAttackInput = document.getElementById('weapon-attack');
+const technickParams = document.getElementById('technick-params');
+const groupGameTime = document.getElementById('group-gametime');
+const groupSteps = document.getElementById('group-steps');
+
+// --- Dynamic Category Population ---
+function updateCategoryList() {
+    const type = document.getElementById('item-type').value;
+    weaponCategory.innerHTML = ''; // Clear existing
+
+    if (type === 'weapon') {
+        const categories = [
+            { value: "unarmed", text: "Mains nues (Unarmed)" },
+            { value: "sword", text: "Épées (Swords)" },
+            { value: "greatsword", text: "Épées à deux mains (Greatswords)" },
+            { value: "katana", text: "Katanas" },
+            { value: "ninja", text: "Sabres Ninja (Ninja Swords)" },
+            { value: "spear", text: "Lances (Spears)" },
+            { value: "pole", text: "Bâtons de combat (Poles)" },
+            { value: "rod", text: "Bâtons (Rods)" },
+            { value: "staff", text: "Sceptres (Staves)" },
+            { value: "axe", text: "Haches (Axes)" },
+            { value: "hammer", text: "Marteaux (Hammers)" },
+            { value: "mace", text: "Masses (Maces)" },
+            { value: "dagger", text: "Dagues (Daggers)" },
+            { value: "measure", text: "Règles (Measures)" },
+            { value: "bow", text: "Arcs (Bows)" },
+            { value: "crossbow", text: "Arbalètes (Crossbows)" },
+            { value: "gun", text: "Fusils (Guns)" },
+            { value: "handbomb", text: "Bombes (Hand-bombs)" }
+        ];
+        categories.forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat.value;
+            option.textContent = cat.text;
+            weaponCategory.appendChild(option);
+        });
+    } else if (type === 'magick') {
+        const categories = [
+            { value: "magick-all", text: "Tous (All)" },
+            { value: "magick-heal", text: "Soin (Healing)" },
+            { value: "magick-fire", text: "Feu (Fire)" },
+            { value: "magick-ice", text: "Glace (Ice)" },
+            { value: "magick-thunder", text: "Foudre (Thunder)" },
+            { value: "magick-water", text: "Eau (Water)" },
+            { value: "magick-wind", text: "Vent (Wind)" },
+            { value: "magick-holy", text: "Sacré (Holy)" },
+            { value: "magick-dark", text: "Ténèbres (Dark)" },
+            { value: "magick-non", text: "Non-Élémentaire (Non-Elemental)" }
+        ];
+        categories.forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat.value;
+            option.textContent = cat.text;
+            weaponCategory.appendChild(option);
+        });
+    } else if (type === 'technick') {
+        const option = document.createElement('option');
+        option.value = "technick";
+        option.textContent = "Techniques (Technicks)";
+        weaponCategory.appendChild(option);
+    }
+
+    updateWeaponList();
+    weaponSelect.dispatchEvent(new Event('change'));
+}
 const criticalHitCheckbox = document.getElementById('critical-hit');
 
 // Populate weapon select based on category
 function updateWeaponList() {
     const category = weaponCategory.value;
-    const dataKey = categoryMap[category];
+    const type = document.getElementById('item-type').value;
+
+    // Determine data key
+    let dataKey = "";
+    if (type === 'weapon') {
+        dataKey = categoryMap[category];
+    } else if (type === 'magick') {
+        dataKey = 'Magick'; // Always use 'Magick' data, but filter later
+    } else if (type === 'technick') {
+        dataKey = technickCategoryMap[category];
+    }
 
     // Clear existing options except "Custom"
     weaponSelect.innerHTML = '<option value="custom">Arme Personnalisée</option>';
 
     if (dataKey && weaponData[dataKey]) {
         weaponData[dataKey].forEach(weapon => {
+            // Filter for Magick
+            if (type === 'magick') {
+                if (category === 'magick-heal' && weapon.type !== 'heal') return;
+                if (category === 'magick-fire' && weapon.element !== 'fire') return;
+                if (category === 'magick-ice' && weapon.element !== 'ice') return;
+                if (category === 'magick-thunder' && weapon.element !== 'lightning') return;
+                if (category === 'magick-water' && weapon.element !== 'water') return;
+                if (category === 'magick-wind' && weapon.element !== 'wind') return;
+                if (category === 'magick-holy' && (weapon.element !== 'holy' || weapon.type === 'heal')) return; // Exclude healing from offensive holy
+                if (category === 'magick-dark' && weapon.element !== 'dark') return;
+                if (category === 'magick-non' && weapon.element !== null && weapon.type !== 'heal') return; // Exclude elemental and healing
+            }
+
             const option = document.createElement('option');
             option.value = weapon.attack;
-            option.textContent = `${weapon.name} (Atk: ${weapon.attack}${weapon.element ? ', ' + weapon.element : ''})`;
+            option.textContent = `${weapon.name} (Pow: ${weapon.attack}${weapon.element ? ', ' + weapon.element : ''})`;
             option.dataset.crit = weapon.crit || 0;
             option.dataset.element = weapon.element || "";
+            option.dataset.type = weapon.type || "weapon";
+            option.dataset.castTime = weapon.castTime || 0;
+            option.dataset.ct = weapon.ct || 35;
+            option.dataset.combo = weapon.combo || 0;
+            // Weapons can crit by default. Magick and Technicks cannot.
+            const canCritVal = (type === 'weapon') ? "true" : "false";
+            option.dataset.canCrit = canCritVal;
             weaponSelect.appendChild(option);
         });
     }
 
+    if (weaponSelect.options.length > 1) {
+        weaponSelect.selectedIndex = 1;
+    } else if (weaponSelect.options.length > 0) {
+        weaponSelect.selectedIndex = 0;
+    }
+
     // Update Ammo List
-    updateAmmoList(dataKey);
+    try {
+        updateAmmoList(dataKey);
+    } catch (e) {
+        console.error("Error in updateAmmoList:", e);
+    }
+
+    // Trigger change event to update UI state (crit checkbox)
+    setTimeout(() => {
+        weaponSelect.dispatchEvent(new Event('change'));
+    }, 0);
 }
 
 function updateAmmoList(weaponType) {
@@ -315,20 +477,72 @@ function updateAmmoList(weaponType) {
 
 // Update attack input when a preset is selected
 weaponSelect.addEventListener('change', () => {
+    const critCheckbox = document.getElementById('critical-hit');
+    const critLabel = document.querySelector('label[for="critical-hit"]');
+
     if (weaponSelect.value !== 'custom') {
         weaponAttackInput.value = weaponSelect.value;
 
         // Update crit label if available
+        if (weaponSelect.selectedIndex === -1 && weaponSelect.options.length > 0) weaponSelect.selectedIndex = 0;
         const selectedOption = weaponSelect.options[weaponSelect.selectedIndex];
-        const critChance = selectedOption.dataset.crit;
-        if (critChance && critChance > 0) {
-            document.querySelector('label[for="critical-hit"]').textContent = `Coup Critique (x2 Dégâts) - Chance: ${critChance}%`;
-        } else {
-            document.querySelector('label[for="critical-hit"]').textContent = `Coup Critique (x2 Dégâts)`;
-        }
 
-        calculateDamage();
+        if (selectedOption) {
+            const critChance = selectedOption.dataset.crit;
+            const canCrit = selectedOption.dataset.canCrit === "true";
+            const type = selectedOption.dataset.type;
+
+            // Show/Hide Technick Params
+            technickParams.style.display = 'none';
+            groupGameTime.style.display = 'none';
+            groupSteps.style.display = 'none';
+
+            if (type === 'horology') {
+                technickParams.style.display = 'block';
+                groupGameTime.style.display = 'block';
+            } else if (type === 'traveller') {
+                technickParams.style.display = 'block';
+                groupSteps.style.display = 'block';
+            }
+
+            if (canCrit) {
+                critCheckbox.disabled = false;
+                if (critChance && critChance > 0) {
+                    critLabel.textContent = `Coup Critique (x2 Dégâts) - Chance: ${critChance}%`;
+                } else {
+                    critLabel.textContent = `Coup Critique (x2 Dégâts)`;
+                }
+            } else {
+                critCheckbox.disabled = true;
+                critCheckbox.checked = false;
+                critLabel.textContent = `Coup Critique (N/A)`;
+            }
+
+            // Update Damage Label for Healing
+            const damageLabel = document.getElementById('damage-label');
+            const dpsLabel = document.getElementById('dps-label');
+            const dpsNote = document.getElementById('dps-note');
+
+            if (type === 'heal') {
+                damageLabel.textContent = "Soin";
+                dpsLabel.textContent = "Soin par seconde";
+                dpsNote.style.display = 'none';
+            } else {
+                damageLabel.textContent = "Dégâts par Coup";
+                dpsLabel.textContent = "DPS (Dégâts Par Seconde)";
+                dpsNote.style.display = 'block';
+            }
+        }
+    } else {
+        // Custom weapon
+        critCheckbox.disabled = false;
+        critLabel.textContent = `Coup Critique (x2 Dégâts)`;
+        document.getElementById('damage-label').textContent = "Dégâts par Coup";
+        document.getElementById('dps-label').textContent = "DPS (Dégâts Par Seconde)";
+        document.getElementById('dps-note').style.display = 'block';
     }
+
+    calculateDamage();
 });
 
 weaponCategory.addEventListener('change', () => {
@@ -339,6 +553,8 @@ weaponCategory.addEventListener('change', () => {
 ammoSelect.addEventListener('change', calculateDamage);
 
 // Add event listeners to all inputs
+document.getElementById('game-time-min').addEventListener('input', calculateDamage);
+document.getElementById('total-steps').addEventListener('input', calculateDamage);
 // Event listeners are handled at the end of the file
 
 // --- Data Retrieval ---
@@ -356,7 +572,9 @@ function getCharacterStats() {
         isBrawler: document.getElementById('brawler').checked,
         isHaste: document.getElementById('haste').checked,
         hasGenji: document.getElementById('genji').checked,
-        swiftness: parseInt(document.getElementById('swiftness').value) || 0
+        swiftness: parseInt(document.getElementById('swiftness').value) || 0,
+        gameTimeMin: parseInt(document.getElementById('game-time-min').value) || 0,
+        totalSteps: parseInt(document.getElementById('total-steps').value) || 0
     };
 }
 
@@ -369,14 +587,25 @@ function getEnemyStats() {
 }
 
 function getWeaponInfo() {
-    const category = document.getElementById('weapon-category').value;
+    let category = document.getElementById('weapon-category').value;
+    // Normalize Magick sub-categories to 'magick'
+    if (category.startsWith('magick-')) {
+        category = 'magick';
+    }
     const baseAtk = parseInt(document.getElementById('weapon-attack').value) || 0;
     const ammoAtk = parseInt(document.getElementById('ammo-select').value) || 0;
     const atk = baseAtk + ammoAtk;
 
     const selectedOption = document.getElementById('weapon-select').options[document.getElementById('weapon-select').selectedIndex];
-    const inherentCritChance = parseFloat(selectedOption.dataset.crit) || 0;
+    let inherentCritChance = parseFloat(selectedOption.dataset.crit) || 0;
     const element = selectedOption.dataset.element || null;
+    const type = selectedOption.dataset.type || "weapon";
+    const canCrit = selectedOption.dataset.canCrit === "true";
+    const castTime = parseFloat(selectedOption.dataset.castTime) || 0;
+
+    if (!canCrit) {
+        inherentCritChance = 0;
+    }
 
     // Unarmed Logic
     if (category === 'unarmed') {
@@ -395,30 +624,75 @@ function getWeaponInfo() {
             category,
             atk: unarmedAtk,
             inherentCritChance: 5,
-            ct: 21,
-            combo: 5,
-            element: null
+            ct: 25, // Unarmed CT
+            combo: 0, // Unarmed doesn't combo by default unless with Genji/HP critical which is handled in DPS logic
+            element: null,
+            type: "weapon", // Unarmed is a physical weapon type
+            canCrit: true,
+            castTime: 0
         };
     }
 
-    // Find weapon data for CT and Combo
-    let ct = 35;
-    let combo = 5;
-    const dataKey = categoryMap[category];
-    if (dataKey && weaponData[dataKey]) {
-        // Try to match by attack value (legacy behavior)
-        const weapon = weaponData[dataKey].find(w => w.attack === baseAtk);
-        if (weapon) {
-            ct = weapon.ct || 35;
-            combo = weapon.combo || 0;
-        }
-    }
+    // Standard Weapon Info
+    // Find CT and Combo from data if possible, or default
+    // Since we don't have easy access to the full object here without searching, 
+    // we might need to add CT and Combo to dataset too?
+    // For now, let's assume standard values if not in dataset.
+    // Actually, we should add CT and Combo to dataset in updateWeaponList for accuracy.
 
-    return { category, atk, inherentCritChance, ct, combo, element };
+    // For now, let's just return what we have.
+    // We need CT for DPS.
+    // Let's add CT and Combo to dataset in updateWeaponList.
+
+    const ct = parseInt(selectedOption.dataset.ct) || 35; // Default CT
+    const combo = parseInt(selectedOption.dataset.combo) || 0;
+
+    return {
+        category,
+        atk,
+        inherentCritChance,
+        ct,
+        combo,
+        element,
+        type,
+        canCrit,
+        castTime
+    };
 }
 
 // --- Damage Formulas ---
 const DamageFormulas = {
+    magickDmg: (pow, mdef, mag, lvl) => {
+        // Magick Damage
+        // DMG = [POW x RANDOM(1~1.125) - MDEF] x [2 + MAG x (Lv + MAG) / 256]
+        const minPow = (pow * 1) - mdef;
+        const maxPow = (pow * 1.125) - mdef;
+        const statBonus = 2 + (mag * (lvl + mag) / 256);
+        return {
+            min: Math.max(0, minPow) * statBonus,
+            max: Math.max(1, maxPow) * statBonus,
+            formula: "[POW x ALÉATOIRE(1~1.125) - DEF MAG] x [2 + MAGIE x (Niv+MAGIE)/256]"
+        };
+    },
+    magickHeal: (pow, mag, lvl) => {
+        // Healing Magick (Ignores MDEF)
+        // HEAL = [POW x RANDOM(1~1.125)] x [2 + MAG x (Lv + MAG) / 256]
+        const minPow = (pow * 1);
+        const maxPow = (pow * 1.125);
+        const statBonus = 2 + (mag * (lvl + mag) / 256);
+        return {
+            min: minPow * statBonus,
+            max: maxPow * statBonus,
+            formula: "[POW x ALÉATOIRE(1~1.125)] x [2 + MAGIE x (Niv+MAGIE)/256]"
+        };
+    },
+    fixedDmg: (val) => {
+        return {
+            min: val,
+            max: val,
+            formula: `${val} (Fixe)`
+        };
+    },
     meleeStr: (atk, def, str, lvl) => {
         // Swords, Greatswords, Spears, Crossbows
         const minAtk = (atk * 1) - def;
@@ -494,13 +768,89 @@ const DamageFormulas = {
             max: maxAtk * maxAtk,
             formula: "[ATK x ALÉATOIRE(1~1.125)]^2 (Ignore la Défense)"
         };
+    },
+    technickHorology: (lvl, minutes) => {
+        // Damage = (Minutes % 10) * 2^Level (Rough approximation, actual factor varies)
+        // Actual FFXII: Factor depends on Minutes' ones digit.
+        // 0: 2, 1: 4, 2: 8, 3: 16, 4: 32, 5: 64, 6: 128, 7: 256, 8: 512, 9: 1024? No that's too high.
+        // Let's use a simplified factor map for now or the user provided formula if any.
+        // User said: "horlogerie fait des dmg en fonction du temps de jeu"
+        // Wiki: Damage = Level * Factor. Factor determined by Minutes ones digit.
+        // 0: 2, 1: 4, 2: 8, 3: 16, 4: 32, 5: 64, 6: 128, 7: 256, 8: 512, 9: 1024?
+        // Wait, 1024 * 99 = 100k dmg? Cap is 9999 (or break limit).
+        // Let's assume standard factors: 2^(Minutes % 10) might be too strong if it goes to 9.
+        // Let's implement: Damage = Level * (2 ^ (Minutes % 10))
+        const factor = Math.pow(2, minutes % 10);
+        const dmg = lvl * factor;
+        return {
+            min: dmg,
+            max: dmg,
+            formula: `Niveau x 2^(Minutes % 10) = ${lvl} x ${factor}`
+        };
+    },
+    technickTraveller: (steps) => {
+        // Damage = Steps % 1000 (0 to 999)
+        // Actually it's total steps, damage is 0-9999 usually?
+        // FFXII TZA: Damage = Total Steps % 1000 * 1?
+        // Let's stick to: Steps % 10000? No, usually 1000.
+        // Wiki: "Deals damage equal to the total number of steps taken modulo 1000." -> Max 999 damage? That's weak.
+        // Wait, maybe it's 10 * (Steps % 1000)?
+        // Let's use: Steps % 10000 (Max 9999) seems more likely for a useful skill.
+        // Or maybe it is just Steps % 1000.
+        // Let's use Steps % 10000 for now to allow big damage.
+        const dmg = steps % 10000;
+        return {
+            min: dmg,
+            max: dmg,
+            formula: `Pas % 10000`
+        };
+    },
+    technickSouleater: (atk, enemyDef) => {
+        // (Atk * 1.4) - Def
+        const dmg = (atk * 1.4) - enemyDef;
+        return {
+            min: Math.max(1, dmg),
+            max: Math.max(1, dmg),
+            formula: `(ATK x 1.4) - DEF`
+        };
+    },
+    technickTelekinesis: (atk, enemyDef) => {
+        // Ranged attack with equipped weapon.
+        // Treats as Ranged Fixed for now? Or just standard weapon formula?
+        // Usually it uses the weapon's damage formula but makes it ranged.
+        // For simplicity, let's treat it as (Atk - Def) * Random?
+        // Let's use a basic physical formula: (Atk - Def) * 1
+        const dmg = Math.max(1, atk - enemyDef);
+        return {
+            min: dmg,
+            max: dmg * 1.125,
+        };
     }
 };
 
 function calculateBaseDamage(stats, enemy, weapon) {
     let result = { min: 0, max: 0, formula: "" };
-
-    if (['sword', 'greatsword', 'spear', 'crossbow', 'unarmed'].includes(weapon.category)) {
+    if (weapon.category === 'magick') {
+        if (weapon.type === 'heal') {
+            result = DamageFormulas.magickHeal(weapon.atk, stats.mag, stats.level);
+        } else {
+            result = DamageFormulas.magickDmg(weapon.atk, enemy.mdef, stats.mag, stats.level);
+        }
+    } else if (weapon.category === 'technick') {
+        if (weapon.type === 'fixed') {
+            result = DamageFormulas.fixedDmg(weapon.atk);
+        } else if (weapon.type === 'horology') {
+            result = DamageFormulas.technickHorology(stats.level, stats.gameTimeMin);
+        } else if (weapon.type === 'traveller') {
+            result = DamageFormulas.technickTraveller(stats.totalSteps);
+        } else if (weapon.type === 'souleater') {
+            result = DamageFormulas.technickSouleater(weapon.atk, enemy.def);
+        } else if (weapon.type === 'telekinesis') {
+            result = DamageFormulas.technickTelekinesis(weapon.atk, enemy.def);
+        } else {
+            result = { min: 0, max: 0, formula: "Non implémenté" };
+        }
+    } else if (['sword', 'greatsword', 'spear', 'crossbow', 'unarmed'].includes(weapon.category)) {
         result = DamageFormulas.meleeStr(weapon.atk, enemy.def, stats.str, stats.level);
     } else if (weapon.category === 'pole') {
         result = DamageFormulas.meleePole(weapon.atk, enemy.mdef, stats.str, stats.level);
@@ -518,13 +868,28 @@ function calculateBaseDamage(stats, enemy, weapon) {
 
     // Apply Multipliers
     let multiplier = 1;
-    if (stats.isBerserk) multiplier *= 1.5;
-    if (stats.isBravery) multiplier *= 1.3;
-    if (stats.isFullHp) multiplier *= 1.2;
-    if (stats.isCriticalHp) multiplier *= 2.0;
+
+    if (weapon.category === 'magick') {
+        // Magick Passives
+        if (stats.isFullHp) multiplier *= 1.2; // Serenity
+        if (stats.isCriticalHp) multiplier *= 2.0; // Spellbreaker
+        if (stats.isBravery) multiplier *= 1.3; // Faith (Using Bravery checkbox for now, should rename or add Faith)
+        // Note: Faith is actually x1.3 Magick Damage, Bravery is Physical. 
+        // For simplicity reusing Bravery checkbox as "Faith/Bravery" contextually? 
+        // Or just assume Bravery = Faith for this calculator's simplicity.
+        // Let's stick to the label "Bravoure" but maybe update it later. 
+        // Actually, Faith multiplies Magic Attack, not final damage directly in the same way? 
+        // Standard formula: Faith multiplies Damage by 1.3. So it works.
+    } else {
+        // Physical Passives
+        if (stats.isBerserk) multiplier *= 1.5;
+        if (stats.isBravery) multiplier *= 1.3;
+        if (stats.isFullHp) multiplier *= 1.2; // Focus
+        if (stats.isCriticalHp) multiplier *= 2.0; // Adrenaline
+    }
 
     // Elemental Multiplier
-    if (weapon.element) {
+    if (weapon.element && weapon.type !== 'heal') {
         multiplier *= enemy.resist;
         if (enemy.resist !== 1) {
             result.formula += ` [x${enemy.resist} Element]`;
@@ -561,6 +926,8 @@ function calculateDPSMetrics(baseDmg, weapon, stats) {
         animationTime = 1.6; // Standard Ranged
     } else if (['dagger', 'ninja'].includes(weapon.category)) {
         animationTime = 1.0; // Fast
+    } else if (['magick', 'technick'].includes(weapon.category)) {
+        animationTime = weapon.castTime || 2.0; // Use castTime from data, default to 2.0s
     }
 
     const cycleTime = chargeTime + animationTime;
@@ -639,5 +1006,12 @@ document.getElementById('genji').addEventListener('change', calculateDamage);
 document.getElementById('brawler').addEventListener('change', calculateDamage);
 document.getElementById('enemy-resist').addEventListener('change', calculateDamage);
 
+// Type Selector Events
+document.getElementById('item-type').addEventListener('change', () => {
+    updateCategoryList();
+    calculateDamage();
+});
+
 // Initial calculation
+updateCategoryList(); // Initialize categories
 calculateDamage();

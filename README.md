@@ -76,6 +76,19 @@ Si une arme possède un élément (ex: Feu, Glace), un multiplicateur est appliq
 -   **Absorption :** x-1 (Soigne l'ennemi)
 -   **Normale :** x1.0
 
+### 9. Sorts (Magick)
+Les sorts utilisent la Magie (MAG) et la Puissance du sort (POW).
+**Dégâts Magiques :**
+```
+Dégâts = [POW x ALÉATOIRE(1~1.125) - DEF MAG] x [2 + MAG x (Niv+MAG)/256]
+```
+**Soins (Healing) :**
+Les soins ignorent la défense magique.
+```
+Soin = [POW x ALÉATOIRE(1~1.125)] x [2 + MAG x (Niv+MAG)/256]
+```
+*Note : Les passifs Sérénité (PV Max) et Exposant Magie (PV Critique) augmentent les dégâts/soins magiques de x1.2 et x2.0 respectivement.*
+
 ## Calcul du DPS (Dégâts Par Seconde)
 
 Le DPS est calculé sur la base d'un cycle d'attaque complet (Charge + Animation) et prend en compte les combos et les coups critiques.

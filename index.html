@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculateur d'Armes FFXII</title>
+    <title>Calculateur de Dégâts FFXII</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
     <div class="container">
         <header>
             <h1>Final Fantasy XII</h1>
-            <h2>Calculateur de Dégâts d'Armes</h2>
+            <h2>Calculateur de Dégâts</h2>
         </header>
 
         <main>
@@ -55,11 +55,11 @@
                     </div>
                     <div class="checkbox-group">
                         <input type="checkbox" id="fullhp">
-                        <label for="fullhp">PV Max (Concentration)</label>
+                        <label for="fullhp">PV Max (Concentration / Sérénité)</label>
                     </div>
                     <div class="checkbox-group">
                         <input type="checkbox" id="criticalhp">
-                        <label for="criticalhp">PV Critique (Adrénaline)</label>
+                        <label for="criticalhp">PV Critique (Adrénaline / Exposant Magie)</label>
                     </div>
                     <div class="checkbox-group">
                         <input type="checkbox" id="brawler">
@@ -69,28 +69,19 @@
 
                 <!-- Weapon Selection Section -->
                 <section class="panel weapon-panel">
-                    <h3>Sélection de l'Arme</h3>
+                    <h3>Sélection</h3>
+                    <div class="input-group">
+                        <label for="item-type">Type</label>
+                        <select id="item-type">
+                            <option value="weapon">Arme</option>
+                            <option value="magick">Magie</option>
+                            <option value="technick">Technique</option>
+                        </select>
+                    </div>
                     <div class="input-group">
                         <label for="weapon-category">Catégorie</label>
                         <select id="weapon-category">
-                            <option value="unarmed">Mains nues (Unarmed)</option>
-                            <option value="sword">Épées (Swords)</option>
-                            <option value="greatsword">Épées à deux mains (Greatswords)</option>
-                            <option value="katana">Katanas</option>
-                            <option value="ninja">Sabres Ninja (Ninja Swords)</option>
-                            <option value="spear">Lances (Spears)</option>
-                            <option value="pole">Bâtons de combat (Poles)</option>
-                            <option value="rod">Bâtons (Rods)</option>
-                            <option value="staff">Sceptres (Staves)</option>
-                            <option value="axe">Haches (Axes)</option>
-                            <option value="hammer">Marteaux (Hammers)</option>
-                            <option value="mace">Masses (Maces)</option>
-                            <option value="dagger">Dagues (Daggers)</option>
-                            <option value="measure">Règles (Measures)</option>
-                            <option value="bow">Arcs (Bows)</option>
-                            <option value="crossbow">Arbalètes (Crossbows)</option>
-                            <option value="gun">Fusils (Guns)</option>
-                            <option value="handbomb">Bombes (Hand-bombs)</option>
+                            <!-- Populated by script -->
                         </select>
                     </div>
                     <div class="input-group">
@@ -104,6 +95,18 @@
                         <select id="ammo-select">
                             <option value="0">Aucune</option>
                         </select>
+                    </div>
+
+                    <!-- Technick Parameters (Hidden by default) -->
+                    <div id="technick-params" style="display: none;">
+                        <div class="input-group" id="group-gametime" style="display: none;">
+                            <label for="game-time-min">Minutes (Horloge)</label>
+                            <input type="number" id="game-time-min" value="0" min="0" max="59">
+                        </div>
+                        <div class="input-group" id="group-steps" style="display: none;">
+                            <label for="total-steps">Pas (Voyageur)</label>
+                            <input type="number" id="total-steps" value="0" min="0">
+                        </div>
                     </div>
                     <div class="input-group">
                         <label for="weapon-attack">Attaque</label>
@@ -141,7 +144,7 @@
 
                 <!-- DPS & Speed Section -->
                 <div class="result-box dps-box">
-                    <h3>DPS (Dégâts Par Seconde)</h3>
+                    <h3 id="dps-label">DPS (Dégâts Par Seconde)</h3>
                     <div class="dps-value" id="dps-value">0</div>
                     <div class="dps-details">
                         <div class="detail-item">
@@ -158,7 +161,7 @@
                         </div>
                     </div>
                     <div class="dps-note">
-                        <small>* Le DPS inclut les chances de Critique et de Combo moyennes.</small>
+                        <small id="dps-note">* Le DPS inclut les chances de Critique et de Combo moyennes.</small>
                     </div>
                 </div>
 
@@ -186,7 +189,7 @@
                 </div>
 
                 <div class="result-box">
-                    <h3>Dégâts par Coup</h3>
+                    <h3 id="damage-label">Dégâts par Coup</h3>
                     <div class="damage-display">
                         <div class="damage-item">
                             <span class="label">Min</span>
