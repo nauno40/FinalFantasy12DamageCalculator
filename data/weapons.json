@@ -1,0 +1,1177 @@
+{
+  "sword": [
+    {
+      "name": "Épée de Mithril",
+      "attack": 13,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 0
+    },
+    {
+      "name": "Épée Large",
+      "attack": 15,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 1
+    },
+    {
+      "name": "Épée Longue",
+      "attack": 19,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 1
+    },
+    {
+      "name": "Glaive d'acier",
+      "attack": 24,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 2
+    },
+    {
+      "name": "Sabre de Mithril",
+      "attack": 22,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 0
+    },
+    {
+      "name": "Épée Zorin",
+      "attack": 29,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 1
+    },
+    {
+      "name": "Épée Antique",
+      "attack": 35,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 1,
+      "effect": {
+        "type": "Sclérose",
+        "value": "15%"
+      }
+    },
+    {
+      "name": "Épée Sanguine",
+      "attack": 41,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 1,
+      "effect": {
+        "type": "Nécrose",
+        "value": "100%"
+      }
+    },
+    {
+      "name": "Lohengrin",
+      "attack": 47,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 1
+    },
+    {
+      "name": "Langue de Feu",
+      "attack": 53,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 1,
+      "element": "fire"
+    },
+    {
+      "name": "Démonicide",
+      "attack": 59,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 1
+    },
+    {
+      "name": "Épée de Glace",
+      "attack": 65,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 2,
+      "element": "ice"
+    },
+    {
+      "name": "Glaive de Platine",
+      "attack": 70,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 0
+    },
+    {
+      "name": "Épée Bâtarde",
+      "attack": 75,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 2
+    },
+    {
+      "name": "Diamantine",
+      "attack": 80,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 0
+    },
+    {
+      "name": "Épée Runique",
+      "attack": 85,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 2
+    },
+    {
+      "name": "Calamité",
+      "attack": 90,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 2,
+      "effect": {
+        "type": "Coma",
+        "value": "10%"
+      }
+    },
+    {
+      "name": "Carnage",
+      "attack": 95,
+      "combo": 5,
+      "ct": 35,
+      "parade": 0,
+      "metal": 2
+    },
+    {
+      "name": "Durandal",
+      "attack": 99,
+      "combo": 5,
+      "ct": 35,
+      "parade": 5,
+      "metal": 2
+    }
+  ],
+  "greatsword": [
+    {
+      "name": "Claymore",
+      "attack": 82,
+      "combo": 7,
+      "ct": 30,
+      "parade": 10,
+      "metal": 2
+    },
+    {
+      "name": "Lame Gardienne",
+      "attack": 91,
+      "combo": 5,
+      "ct": 30,
+      "parade": 35,
+      "metal": 2
+    },
+    {
+      "name": "Justicière",
+      "attack": 100,
+      "combo": 7,
+      "ct": 30,
+      "parade": 10,
+      "metal": 2
+    },
+    {
+      "name": "Ragnarok",
+      "attack": 109,
+      "combo": 7,
+      "ct": 30,
+      "parade": 10,
+      "metal": 2,
+      "effect": {
+        "type": "Inertie",
+        "value": "25%"
+      }
+    },
+    {
+      "name": "Lame Ultima",
+      "attack": 118,
+      "combo": 7,
+      "ct": 30,
+      "parade": 10,
+      "metal": 2
+    },
+    {
+      "name": "Excalibur",
+      "attack": 128,
+      "combo": 7,
+      "ct": 30,
+      "parade": 10,
+      "element": "holy",
+      "metal": 2
+    },
+    {
+      "name": "Solaris",
+      "attack": 140,
+      "combo": 12,
+      "ct": 30,
+      "parade": 25,
+      "metal": 2
+    },
+    {
+      "name": "Odyssée",
+      "attack": 130,
+      "combo": 80,
+      "ct": 99,
+      "parade": 50,
+      "element": "holy",
+      "metal": 2,
+      "effect": {
+        "type": "Permanent",
+        "value": "Bravoure, Foi"
+      }
+    },
+    {
+      "name": "Épée du Pacte",
+      "attack": 30,
+      "combo": 25,
+      "ct": 30,
+      "parade": 30,
+      "metal": 5
+    },
+    {
+      "name": "Épée des Rois",
+      "attack": 30,
+      "combo": 25,
+      "ct": 30,
+      "parade": 30,
+      "metal": 5
+    }
+  ],
+  "katana": [
+    {
+      "name": "Kotetsu",
+      "attack": 16,
+      "combo": 13,
+      "ct": 30
+    },
+    {
+      "name": "Osafune",
+      "attack": 26,
+      "combo": 13,
+      "ct": 30
+    },
+    {
+      "name": "Kogarasumaru",
+      "attack": 40,
+      "combo": 13,
+      "ct": 30
+    },
+    {
+      "name": "Magoroku",
+      "attack": 50,
+      "combo": 13,
+      "ct": 30
+    },
+    {
+      "name": "Murasame",
+      "attack": 62,
+      "combo": 13,
+      "ct": 30
+    },
+    {
+      "name": "Kiku-ichimonji",
+      "attack": 71,
+      "combo": 13,
+      "ct": 30
+    },
+    {
+      "name": "Yakei",
+      "attack": 82,
+      "combo": 13,
+      "ct": 30
+    },
+    {
+      "name": "Ame-no-Murakumo",
+      "attack": 96,
+      "combo": 13,
+      "ct": 30
+    },
+    {
+      "name": "Muramasa",
+      "attack": 104,
+      "combo": 13,
+      "ct": 30
+    },
+    {
+      "name": "Masamune",
+      "attack": 111,
+      "combo": 40,
+      "ct": 30
+    },
+    {
+      "name": "Kumbha",
+      "attack": 117,
+      "combo": 35,
+      "ct": 30
+    }
+  ],
+  "ninja": [
+    {
+      "name": "Ashura",
+      "attack": 51,
+      "combo": 15,
+      "ct": 24
+    },
+    {
+      "name": "Sakura-saezuri",
+      "attack": 58,
+      "combo": 16,
+      "ct": 24
+    },
+    {
+      "name": "Kagenui",
+      "attack": 66,
+      "combo": 17,
+      "ct": 24
+    },
+    {
+      "name": "Koga",
+      "attack": 75,
+      "combo": 18,
+      "ct": 24
+    },
+    {
+      "name": "Iga",
+      "attack": 75,
+      "combo": 19,
+      "ct": 24
+    },
+    {
+      "name": "Orochi",
+      "attack": 84,
+      "combo": 20,
+      "ct": 24
+    },
+    {
+      "name": "Yagyu",
+      "attack": 98,
+      "combo": 22,
+      "ct": 24
+    },
+    {
+      "name": "Mesa",
+      "attack": 102,
+      "combo": 32,
+      "ct": 24
+    }
+  ],
+  "spear": [
+    {
+      "name": "Javelot (Javelin)",
+      "attack": 30,
+      "combo": 4,
+      "ct": 28
+    },
+    {
+      "name": "Lance (Spear)",
+      "attack": 36,
+      "combo": 4,
+      "ct": 28
+    },
+    {
+      "name": "Partisane (Partisan)",
+      "attack": 42,
+      "combo": 4,
+      "ct": 28
+    },
+    {
+      "name": "Lance lourde (Heavy Lance)",
+      "attack": 48,
+      "combo": 4,
+      "ct": 28
+    },
+    {
+      "name": "Lance de foudre (Storm Spear)",
+      "attack": 54,
+      "combo": 4,
+      "ct": 28,
+      "element": "lightning"
+    },
+    {
+      "name": "Obélisque (Obelisk)",
+      "attack": 60,
+      "combo": 4,
+      "ct": 28
+    },
+    {
+      "name": "Hallebarde (Halberd)",
+      "attack": 66,
+      "combo": 4,
+      "ct": 28
+    },
+    {
+      "name": "Trident",
+      "attack": 72,
+      "combo": 4,
+      "ct": 28
+    },
+    {
+      "name": "Fumarole (Fumarole)",
+      "attack": 66,
+      "combo": 0,
+      "ct": 33,
+      "element": "water"
+    },
+    {
+      "name": "Volcan (Volcano)",
+      "attack": 85,
+      "combo": 0,
+      "ct": 33,
+      "element": "fire"
+    },
+    {
+      "name": "Lance sacrée (Holy Lance)",
+      "attack": 78,
+      "combo": 4,
+      "ct": 28,
+      "element": "holy"
+    },
+    {
+      "name": "Gungnir",
+      "attack": 84,
+      "combo": 4,
+      "ct": 28,
+      "element": "fire"
+    },
+    {
+      "name": "Moustache de dragon (Dragon Whisker)",
+      "attack": 91,
+      "combo": 4,
+      "ct": 28
+    },
+    {
+      "name": "Lance du Zodiaque (Zodiac Spear)",
+      "attack": 141,
+      "combo": 4,
+      "ct": 28
+    }
+  ],
+  "pole": [
+    {
+      "name": "Bâton de chêne (Oaken Pole)",
+      "attack": 27,
+      "combo": 12,
+      "ct": 25
+    },
+    {
+      "name": "Bâton de cyprès (Cypress Pole)",
+      "attack": 33,
+      "combo": 12,
+      "ct": 25
+    },
+    {
+      "name": "Bambou de combat (Battle Bamboo)",
+      "attack": 39,
+      "combo": 12,
+      "ct": 25
+    },
+    {
+      "name": "Bâton de fer (Iron Pole)",
+      "attack": 51,
+      "combo": 12,
+      "ct": 25
+    },
+    {
+      "name": "Bâton de Goku (Gokuu Pole)",
+      "attack": 63,
+      "combo": 12,
+      "ct": 25
+    },
+    {
+      "name": "Bâton de zéphyr (Zephyr Pole)",
+      "attack": 69,
+      "combo": 12,
+      "ct": 25,
+      "element": "wind"
+    },
+    {
+      "name": "Bâton d'ivoire (Ivory Pole)",
+      "attack": 75,
+      "combo": 12,
+      "ct": 25
+    },
+    {
+      "name": "Balai (Sweep)",
+      "attack": 81,
+      "combo": 12,
+      "ct": 25
+    },
+    {
+      "name": "Moustache de baleine (Whale Whisker)",
+      "attack": 108,
+      "combo": 12,
+      "ct": 25
+    },
+    {
+      "name": "Kanya",
+      "attack": 112,
+      "combo": 35,
+      "ct": 25
+    }
+  ],
+  "rod": [
+    {
+      "name": "Bâton (Rod)",
+      "attack": 30,
+      "combo": 0,
+      "ct": 30
+    },
+    {
+      "name": "Bâton de serpent (Serpent Rod)",
+      "attack": 34,
+      "combo": 0,
+      "ct": 30
+    },
+    {
+      "name": "Bâton de guérison (Healing Rod)",
+      "attack": 13,
+      "combo": 0,
+      "ct": 30
+    },
+    {
+      "name": "Bâton de terre (Gaia Rod)",
+      "attack": 38,
+      "combo": 0,
+      "ct": 30,
+      "element": "earth"
+    },
+    {
+      "name": "Bâton de force (Power Rod)",
+      "attack": 44,
+      "combo": 0,
+      "ct": 30
+    },
+    {
+      "name": "Bâton empyréen (Empyrean Rod)",
+      "attack": 50,
+      "combo": 0,
+      "ct": 30
+    },
+    {
+      "name": "Bâton sacré (Holy Rod)",
+      "attack": 53,
+      "combo": 0,
+      "ct": 30,
+      "element": "holy"
+    },
+    {
+      "name": "Bâton de la foi (Rod of Faith)",
+      "attack": 24,
+      "combo": 0,
+      "ct": 30
+    }
+  ],
+  "staff": [
+    {
+      "name": "Sceptre de chêne (Oak Staff)",
+      "attack": 18,
+      "combo": 0,
+      "ct": 34
+    },
+    {
+      "name": "Sceptre de cerisier (Cherry Staff)",
+      "attack": 24,
+      "combo": 0,
+      "ct": 34
+    },
+    {
+      "name": "Sceptre de sorcier (Wizard's Staff)",
+      "attack": 30,
+      "combo": 0,
+      "ct": 34
+    },
+    {
+      "name": "Sceptre de feu (Flame Staff)",
+      "attack": 33,
+      "combo": 0,
+      "ct": 34,
+      "element": "fire"
+    },
+    {
+      "name": "Sceptre de foudre (Storm Staff)",
+      "attack": 33,
+      "combo": 0,
+      "ct": 34,
+      "element": "lightning"
+    },
+    {
+      "name": "Sceptre de glace (Glacial Staff)",
+      "attack": 33,
+      "combo": 0,
+      "ct": 34,
+      "element": "ice"
+    },
+    {
+      "name": "Sceptre d'or (Golden Staff)",
+      "attack": 48,
+      "combo": 0,
+      "ct": 34
+    },
+    {
+      "name": "Sceptre de justice (Judicer's Staff)",
+      "attack": 48,
+      "combo": 0,
+      "ct": 34
+    },
+    {
+      "name": "Sceptre de nuage (Cloud Staff)",
+      "attack": 49,
+      "combo": 0,
+      "ct": 34,
+      "element": "water"
+    },
+    {
+      "name": "Sceptre des sages (Staff of the Magi)",
+      "attack": 53,
+      "combo": 0,
+      "ct": 34
+    }
+  ],
+  "mace": [
+    {
+      "name": "Masse (Mace)",
+      "attack": 24,
+      "combo": 4,
+      "ct": 30
+    },
+    {
+      "name": "Masse de bronze (Bronze Mace)",
+      "attack": 30,
+      "combo": 4,
+      "ct": 30
+    },
+    {
+      "name": "Bhuj",
+      "attack": 36,
+      "combo": 4,
+      "ct": 30
+    },
+    {
+      "name": "Mitre (Miter)",
+      "attack": 42,
+      "combo": 4,
+      "ct": 30
+    },
+    {
+      "name": "Masse épineuse (Thorned Mace)",
+      "attack": 48,
+      "combo": 4,
+      "ct": 30
+    },
+    {
+      "name": "Masse du chaos (Chaos Mace)",
+      "attack": 54,
+      "combo": 4,
+      "ct": 30
+    },
+    {
+      "name": "Masse de la mort (Doom Mace)",
+      "attack": 60,
+      "combo": 4,
+      "ct": 30
+    },
+    {
+      "name": "Masse de Zeus (Zeus Mace)",
+      "attack": 66,
+      "combo": 4,
+      "ct": 30
+    },
+    {
+      "name": "Grande masse (Grand Mace)",
+      "attack": 72,
+      "combo": 4,
+      "ct": 30
+    },
+    {
+      "name": "Os de Byblos (Bone of Byblos)",
+      "attack": 100,
+      "combo": 4,
+      "ct": 30
+    }
+  ],
+  "dagger": [
+    {
+      "name": "Dague (Dagger)",
+      "attack": 14,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Mage Masher",
+      "attack": 18,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Dague d'assassin (Assassin's Dagger)",
+      "attack": 31,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Chopper",
+      "attack": 37,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Main Gauche",
+      "attack": 38,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Gladius",
+      "attack": 45,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Avenger",
+      "attack": 52,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Dague orichalque (Orichalcum Dirk)",
+      "attack": 59,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Dague de platine (Platinum Dagger)",
+      "attack": 66,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Zwill Crossblade",
+      "attack": 73,
+      "combo": 7,
+      "ct": 22
+    },
+    {
+      "name": "Shikari Nagasa",
+      "attack": 80,
+      "combo": 7,
+      "ct": 22,
+      "element": "water"
+    },
+    {
+      "name": "Mina",
+      "attack": 104,
+      "combo": 15,
+      "ct": 22
+    }
+  ],
+  "measure": [
+    {
+      "name": "Règle d'or (Gilt Measure)",
+      "attack": 5,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Arc Scale",
+      "attack": 10,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Multiscale",
+      "attack": 15,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Cross Scale",
+      "attack": 20,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Caliper",
+      "attack": 25,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Sextant d'Euclide (Euclid's Sextant)",
+      "attack": 35,
+      "combo": 0,
+      "ct": 35
+    }
+  ],
+  "bow": [
+    {
+      "name": "Arc court (Shortbow)",
+      "attack": 15,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Arc d'argent (Silver Bow)",
+      "attack": 19,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Tueur d'Aevis (Aevis Killer)",
+      "attack": 25,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Arc tueur (Killer Bow)",
+      "attack": 31,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Arc long (Longbow)",
+      "attack": 37,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Arc elfique (Elfin Bow)",
+      "attack": 43,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Arc de Loxley (Loxley Bow)",
+      "attack": 49,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Arc de pierre (Giant Stonebow)",
+      "attack": 55,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Arc ardent (Burning Bow)",
+      "attack": 63,
+      "crit": 5,
+      "ct": 36,
+      "element": "fire"
+    },
+    {
+      "name": "Arc de traître (Traitor's Bow)",
+      "attack": 82,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Arc Yoichi (Yoichi Bow)",
+      "attack": 89,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Arc Perseus (Perseus Bow)",
+      "attack": 92,
+      "crit": 5,
+      "ct": 36,
+      "element": "ice"
+    },
+    {
+      "name": "Arc d'Artémis (Artemis Bow)",
+      "attack": 94,
+      "crit": 5,
+      "ct": 36,
+      "element": "earth"
+    },
+    {
+      "name": "Sagittaire (Sagittarius)",
+      "attack": 97,
+      "crit": 5,
+      "ct": 36
+    },
+    {
+      "name": "Dhanusha",
+      "attack": 109,
+      "crit": 20,
+      "ct": 36
+    },
+    {
+      "name": "Moraine (Seitengrat)",
+      "attack": 224,
+      "crit": 25,
+      "ct": 10,
+      "range": "Longue"
+    }
+  ],
+  "crossbow": [
+    {
+      "name": "Arbalète (Bowgun)",
+      "attack": 40,
+      "crit": 5,
+      "ct": 28
+    },
+    {
+      "name": "Arbalète en croix (Crossbow)",
+      "attack": 46,
+      "crit": 5,
+      "ct": 28
+    },
+    {
+      "name": "Arbalète de Paramina (Paramina Crossbow)",
+      "attack": 52,
+      "crit": 5,
+      "ct": 28
+    },
+    {
+      "name": "Arbalète recourbée (Recurve Crossbow)",
+      "attack": 58,
+      "crit": 5,
+      "ct": 28
+    },
+    {
+      "name": "Arbalète de chasse (Hunting Crossbow)",
+      "attack": 64,
+      "crit": 5,
+      "ct": 28
+    },
+    {
+      "name": "Pénétrateur (Penetrator)",
+      "attack": 70,
+      "crit": 5,
+      "ct": 28
+    },
+    {
+      "name": "Gastrophète (Gastrophetes)",
+      "attack": 76,
+      "crit": 5,
+      "ct": 28
+    },
+    {
+      "name": "Tula",
+      "attack": 91,
+      "crit": 5,
+      "ct": 28
+    }
+  ],
+  "gun": [
+    {
+      "name": "Altair",
+      "attack": 6,
+      "crit": 5,
+      "ct": 50
+    },
+    {
+      "name": "Capella",
+      "attack": 10,
+      "crit": 5,
+      "ct": 50
+    },
+    {
+      "name": "Vega",
+      "attack": 14,
+      "crit": 5,
+      "ct": 50
+    },
+    {
+      "name": "Sirius",
+      "attack": 18,
+      "crit": 5,
+      "ct": 50
+    },
+    {
+      "name": "Betelgeuse",
+      "attack": 22,
+      "crit": 5,
+      "ct": 50
+    },
+    {
+      "name": "Ras Algethi",
+      "attack": 31,
+      "crit": 5,
+      "ct": 50
+    },
+    {
+      "name": "Aldebaran",
+      "attack": 39,
+      "crit": 5,
+      "ct": 50
+    },
+    {
+      "name": "Spica",
+      "attack": 46,
+      "crit": 5,
+      "ct": 50
+    },
+    {
+      "name": "Antares",
+      "attack": 54,
+      "crit": 5,
+      "ct": 50,
+      "element": "water"
+    },
+    {
+      "name": "Arcturus",
+      "attack": 62,
+      "crit": 5,
+      "ct": 50,
+      "element": "wind"
+    },
+    {
+      "name": "Fomalhaut",
+      "attack": 70,
+      "crit": 5,
+      "ct": 50,
+      "element": "dark"
+    },
+    {
+      "name": "Mithuna",
+      "attack": 66,
+      "crit": 10,
+      "ct": 50,
+      "range": "Longue",
+      "unblockable": true,
+      "desc": "Ignore la parade ennemie"
+    }
+  ],
+  "handbomb": [
+    {
+      "name": "Hornito",
+      "attack": 50,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Fumerolle (Fumarole)",
+      "attack": 58,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Tumulus",
+      "attack": 66,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Caldera",
+      "attack": 75,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Volcano",
+      "attack": 85,
+      "combo": 0,
+      "ct": 35
+    },
+    {
+      "name": "Makara",
+      "attack": 96,
+      "combo": 0,
+      "ct": 35
+    }
+  ],
+  "axe_hammer": [
+    {
+      "name": "Hache (Handaxe)",
+      "attack": 17,
+      "combo": 3,
+      "ct": 29
+    },
+    {
+      "name": "Hache large (Broadaxe)",
+      "attack": 36,
+      "combo": 3,
+      "ct": 29
+    },
+    {
+      "name": "Slasher",
+      "attack": 54,
+      "combo": 3,
+      "ct": 29
+    },
+    {
+      "name": "Hammerhead",
+      "attack": 81,
+      "combo": 3,
+      "ct": 29
+    },
+    {
+      "name": "Francisca",
+      "attack": 88,
+      "combo": 3,
+      "ct": 29
+    },
+    {
+      "name": "Greataxe",
+      "attack": 110,
+      "combo": 3,
+      "ct": 29
+    },
+    {
+      "name": "Hache d'or (Golden Axe)",
+      "attack": 120,
+      "combo": 3,
+      "ct": 29
+    },
+    {
+      "name": "Marteau de fer (Iron Hammer)",
+      "attack": 24,
+      "combo": 7,
+      "ct": 32
+    },
+    {
+      "name": "Marteau de guerre (War Hammer)",
+      "attack": 43,
+      "combo": 7,
+      "ct": 32
+    },
+    {
+      "name": "Masse de guerre (Sledgehammer)",
+      "attack": 66,
+      "combo": 7,
+      "ct": 32
+    },
+    {
+      "name": "Étoile du matin (Morning Star)",
+      "attack": 74,
+      "combo": 7,
+      "ct": 32
+    },
+    {
+      "name": "Queue de scorpion (Scorpion Tail)",
+      "attack": 119,
+      "combo": 7,
+      "ct": 32
+    },
+    {
+      "name": "Vrscika",
+      "attack": 133,
+      "combo": 7,
+      "ct": 32
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+[
+    {
+        "name": "1000 Épines (1000 Needles)",
+        "attack": 1000,
+        "combo": 0,
+        "ct": 35,
+        "type": "fixed",
+        "castTime": 2,
+        "desc": "Inflige exactement 1000 points de dégâts",
+        "range": "10m",
+        "unblockable": true
+    },
+    {
+        "name": "Souffrance (Souleater)",
+        "attack": 0,
+        "combo": 0,
+        "ct": 30,
+        "type": "souleater",
+        "castTime": 2,
+        "desc": "Consomme des PV pour infliger des dégâts d'ombre",
+        "range": "Mêlée",
+        "unblockable": true
+    },
+    {
+        "name": "Horologie (Horology)",
+        "attack": 0,
+        "combo": 0,
+        "ct": 40,
+        "type": "horology",
+        "castTime": 2,
+        "desc": "Dégâts basés sur les minutes du temps de jeu",
+        "range": "10m",
+        "unblockable": true,
+        "aoe": true
+    },
+    {
+        "name": "Voyageur (Traveller)",
+        "attack": 0,
+        "combo": 0,
+        "ct": 35,
+        "type": "traveller",
+        "castTime": 2,
+        "desc": "Dégâts basés sur le nombre de pas effectués",
+        "range": "10m",
+        "unblockable": true,
+        "aoe": true
+    }
+]

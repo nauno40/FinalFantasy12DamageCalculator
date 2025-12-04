@@ -1,323 +1,47 @@
-const weaponData = {
-    "Swords": [
-        { name: "Épée large (Broadsword)", attack: 14, combo: 5, ct: 35 },
-        { name: "Épée longue (Longsword)", attack: 20, combo: 5, ct: 35 },
-        { name: "Épée de fer (Iron Sword)", attack: 25, combo: 5, ct: 35 },
-        { name: "Épée Zorgline (Zwill Blade)", attack: 29, combo: 5, ct: 35 },
-        { name: "Épée ancienne (Ancient Sword)", attack: 35, combo: 5, ct: 35 },
-        { name: "Lame de sang (Blood Sword)", attack: 41, combo: 5, ct: 35 },
-        { name: "Lohengrin", attack: 47, combo: 5, ct: 35 },
-        { name: "Langue de feu (Flametongue)", attack: 53, combo: 5, ct: 35, element: "fire" },
-        { name: "Lame de démon (Demonsbane)", attack: 59, combo: 5, ct: 35, element: "dark" },
-        { name: "Marque de glace (Icebrand)", attack: 65, combo: 5, ct: 35, element: "ice" },
-        { name: "Épée de platine (Platinum Sword)", attack: 70, combo: 5, ct: 35 },
-        { name: "Épée bâtarde (Bastard Sword)", attack: 75, combo: 5, ct: 35 },
-        { name: "Épée de diamant (Diamond Sword)", attack: 80, combo: 5, ct: 35 },
-        { name: "Épée runique (Runeblade)", attack: 85, combo: 5, ct: 35 },
-        { name: "Calamité (Deathbringer)", attack: 90, combo: 5, ct: 35 },
-        { name: "Stoneblade", attack: 95, combo: 5, ct: 35 },
-        { name: "Durandal", attack: 99, combo: 5, ct: 35 },
-        { name: "Karkata", attack: 92, combo: 5, ct: 35 },
-        { name: "Simha", attack: 103, combo: 5, ct: 35 }
-    ],
-    "Greatswords": [
-        { name: "Claymore", attack: 82, combo: 7, ct: 35 },
-        { name: "Défenseur (Defender)", attack: 91, combo: 7, ct: 35 },
-        { name: "Justicière (Save the Queen)", attack: 100, combo: 7, ct: 35 },
-        { name: "Ragnarok", attack: 109, combo: 7, ct: 35 },
-        { name: "Ultima", attack: 118, combo: 7, ct: 35 },
-        { name: "Excalibur", attack: 128, combo: 7, ct: 35, element: "holy" },
-        { name: "Tournesol", attack: 138, combo: 12, ct: 35 },
-        { name: "Lame de l'aube (Wyrmhero Blade)", attack: 130, combo: 80, ct: 99, element: "holy" }
-    ],
-    "Katana": [
-        { name: "Kotetsu", attack: 16, combo: 13, ct: 30 },
-        { name: "Osafune", attack: 26, combo: 13, ct: 30 },
-        { name: "Kogarasumaru", attack: 40, combo: 13, ct: 30 },
-        { name: "Magoroku", attack: 50, combo: 13, ct: 30 },
-        { name: "Murasame", attack: 62, combo: 13, ct: 30 },
-        { name: "Kiku-ichimonji", attack: 71, combo: 13, ct: 30 },
-        { name: "Yakei", attack: 82, combo: 13, ct: 30 },
-        { name: "Ame-no-Murakumo", attack: 96, combo: 13, ct: 30 },
-        { name: "Muramasa", attack: 104, combo: 13, ct: 30 },
-        { name: "Masamune", attack: 111, combo: 40, ct: 30 },
-        { name: "Kumbha", attack: 117, combo: 35, ct: 30 }
-    ],
-    "Ninja Swords": [
-        { name: "Ashura", attack: 51, combo: 15, ct: 24 },
-        { name: "Sakura-saezuri", attack: 58, combo: 16, ct: 24 },
-        { name: "Kagenui", attack: 66, combo: 17, ct: 24 },
-        { name: "Koga", attack: 75, combo: 18, ct: 24 },
-        { name: "Iga", attack: 75, combo: 19, ct: 24 },
-        { name: "Orochi", attack: 84, combo: 20, ct: 24 },
-        { name: "Yagyu", attack: 98, combo: 22, ct: 24 },
-        { name: "Mesa", attack: 102, combo: 32, ct: 24 }
-    ],
-    "Spears": [
-        { name: "Javelot (Javelin)", attack: 30, combo: 4, ct: 28 },
-        { name: "Lance (Spear)", attack: 36, combo: 4, ct: 28 },
-        { name: "Partisane (Partisan)", attack: 42, combo: 4, ct: 28 },
-        { name: "Lance lourde (Heavy Lance)", attack: 48, combo: 4, ct: 28 },
-        { name: "Lance de foudre (Storm Spear)", attack: 54, combo: 4, ct: 28, element: "lightning" },
-        { name: "Obélisque (Obelisk)", attack: 60, combo: 4, ct: 28 },
-        { name: "Hallebarde (Halberd)", attack: 66, combo: 4, ct: 28 },
-        { name: "Trident", attack: 72, combo: 4, ct: 28 },
-        { name: "Fumarole (Fumarole)", attack: 66, combo: 0, ct: 33, element: "water" },
-        { name: "Volcan (Volcano)", attack: 85, combo: 0, ct: 33, element: "fire" },
-        { name: "Lance sacrée (Holy Lance)", attack: 78, combo: 4, ct: 28, element: "holy" },
-        { name: "Gungnir", attack: 84, combo: 4, ct: 28, element: "fire" },
-        { name: "Moustache de dragon (Dragon Whisker)", attack: 91, combo: 4, ct: 28 },
-        { name: "Lance du Zodiaque (Zodiac Spear)", attack: 141, combo: 4, ct: 28 }
-    ],
-    "Poles": [
-        { name: "Bâton de chêne (Oaken Pole)", attack: 27, combo: 12, ct: 25 },
-        { name: "Bâton de cyprès (Cypress Pole)", attack: 33, combo: 12, ct: 25 },
-        { name: "Bambou de combat (Battle Bamboo)", attack: 39, combo: 12, ct: 25 },
-        { name: "Bâton de fer (Iron Pole)", attack: 51, combo: 12, ct: 25 },
-        { name: "Bâton de Goku (Gokuu Pole)", attack: 63, combo: 12, ct: 25 },
-        { name: "Bâton de zéphyr (Zephyr Pole)", attack: 69, combo: 12, ct: 25, element: "wind" },
-        { name: "Bâton d'ivoire (Ivory Pole)", attack: 75, combo: 12, ct: 25 },
-        { name: "Balai (Sweep)", attack: 81, combo: 12, ct: 25 },
-        { name: "Moustache de baleine (Whale Whisker)", attack: 108, combo: 12, ct: 25 },
-        { name: "Kanya", attack: 112, combo: 35, ct: 25 }
-    ],
-    "Rods": [
-        { name: "Bâton (Rod)", attack: 30, combo: 0, ct: 30 },
-        { name: "Bâton de serpent (Serpent Rod)", attack: 34, combo: 0, ct: 30 },
-        { name: "Bâton de guérison (Healing Rod)", attack: 13, combo: 0, ct: 30 },
-        { name: "Bâton de terre (Gaia Rod)", attack: 38, combo: 0, ct: 30, element: "earth" },
-        { name: "Bâton de force (Power Rod)", attack: 44, combo: 0, ct: 30 },
-        { name: "Bâton empyréen (Empyrean Rod)", attack: 50, combo: 0, ct: 30 },
-        { name: "Bâton sacré (Holy Rod)", attack: 53, combo: 0, ct: 30, element: "holy" },
-        { name: "Bâton de la foi (Rod of Faith)", attack: 24, combo: 0, ct: 30 }
-    ],
-    "Staves": [
-        { name: "Sceptre de chêne (Oak Staff)", attack: 18, combo: 0, ct: 34 },
-        { name: "Sceptre de cerisier (Cherry Staff)", attack: 24, combo: 0, ct: 34 },
-        { name: "Sceptre de sorcier (Wizard's Staff)", attack: 30, combo: 0, ct: 34 },
-        { name: "Sceptre de feu (Flame Staff)", attack: 33, combo: 0, ct: 34, element: "fire" },
-        { name: "Sceptre de foudre (Storm Staff)", attack: 33, combo: 0, ct: 34, element: "lightning" },
-        { name: "Sceptre de glace (Glacial Staff)", attack: 33, combo: 0, ct: 34, element: "ice" },
-        { name: "Sceptre d'or (Golden Staff)", attack: 48, combo: 0, ct: 34 },
-        { name: "Sceptre de justice (Judicer's Staff)", attack: 48, combo: 0, ct: 34 },
-        { name: "Sceptre de nuage (Cloud Staff)", attack: 49, combo: 0, ct: 34, element: "water" },
-        { name: "Sceptre des sages (Staff of the Magi)", attack: 53, combo: 0, ct: 34 }
-    ],
-    "Axes": [
-        { name: "Hache (Handaxe)", attack: 17, combo: 3, ct: 29 },
-        { name: "Hache large (Broadaxe)", attack: 36, combo: 3, ct: 29 },
-        { name: "Slasher", attack: 54, combo: 3, ct: 29 },
-        { name: "Hammerhead", attack: 81, combo: 3, ct: 29 },
-        { name: "Francisca", attack: 88, combo: 3, ct: 29 },
-        { name: "Greataxe", attack: 110, combo: 3, ct: 29 },
-        { name: "Hache d'or (Golden Axe)", attack: 120, combo: 3, ct: 29 }
-    ],
-    "Hammers": [
-        { name: "Marteau de fer (Iron Hammer)", attack: 24, combo: 7, ct: 32 },
-        { name: "Marteau de guerre (War Hammer)", attack: 43, combo: 7, ct: 32 },
-        { name: "Masse de guerre (Sledgehammer)", attack: 66, combo: 7, ct: 32 },
-        { name: "Étoile du matin (Morning Star)", attack: 74, combo: 7, ct: 32 },
-        { name: "Queue de scorpion (Scorpion Tail)", attack: 119, combo: 7, ct: 32 },
-        { name: "Vrscika", attack: 133, combo: 7, ct: 32 }
-    ],
-    "Maces": [
-        { name: "Masse (Mace)", attack: 24, combo: 4, ct: 30 },
-        { name: "Masse de bronze (Bronze Mace)", attack: 30, combo: 4, ct: 30 },
-        { name: "Bhuj", attack: 36, combo: 4, ct: 30 },
-        { name: "Mitre (Miter)", attack: 42, combo: 4, ct: 30 },
-        { name: "Masse épineuse (Thorned Mace)", attack: 48, combo: 4, ct: 30 },
-        { name: "Masse du chaos (Chaos Mace)", attack: 54, combo: 4, ct: 30 },
-        { name: "Masse de la mort (Doom Mace)", attack: 60, combo: 4, ct: 30 },
-        { name: "Masse de Zeus (Zeus Mace)", attack: 66, combo: 4, ct: 30 },
-        { name: "Grande masse (Grand Mace)", attack: 72, combo: 4, ct: 30 },
-        { name: "Os de Byblos (Bone of Byblos)", attack: 100, combo: 4, ct: 30 }
-    ],
-    "Daggers": [
-        { name: "Dague (Dagger)", attack: 14, combo: 7, ct: 22 },
-        { name: "Mage Masher", attack: 18, combo: 7, ct: 22 },
-        { name: "Dague d'assassin (Assassin's Dagger)", attack: 31, combo: 7, ct: 22 },
-        { name: "Chopper", attack: 37, combo: 7, ct: 22 },
-        { name: "Main Gauche", attack: 38, combo: 7, ct: 22 },
-        { name: "Gladius", attack: 45, combo: 7, ct: 22 },
-        { name: "Avenger", attack: 52, combo: 7, ct: 22 },
-        { name: "Dague orichalque (Orichalcum Dirk)", attack: 59, combo: 7, ct: 22 },
-        { name: "Dague de platine (Platinum Dagger)", attack: 66, combo: 7, ct: 22 },
-        { name: "Zwill Crossblade", attack: 73, combo: 7, ct: 22 },
-        { name: "Shikari Nagasa", attack: 80, combo: 7, ct: 22, element: "water" },
-        { name: "Mina", attack: 104, combo: 15, ct: 22 }
-    ],
-    "Measures": [
-        { name: "Règle d'or (Gilt Measure)", attack: 5, combo: 0, ct: 35 },
-        { name: "Arc Scale", attack: 10, combo: 0, ct: 35 },
-        { name: "Multiscale", attack: 15, combo: 0, ct: 35 },
-        { name: "Cross Scale", attack: 20, combo: 0, ct: 35 },
-        { name: "Caliper", attack: 25, combo: 0, ct: 35 },
-        { name: "Sextant d'Euclide (Euclid's Sextant)", attack: 35, combo: 0, ct: 35 }
-    ],
-    "Bows": [
-        { name: "Arc court (Shortbow)", attack: 15, crit: 5, ct: 36 },
-        { name: "Arc d'argent (Silver Bow)", attack: 19, crit: 5, ct: 36 },
-        { name: "Tueur d'Aevis (Aevis Killer)", attack: 25, crit: 5, ct: 36 },
-        { name: "Arc tueur (Killer Bow)", attack: 31, crit: 5, ct: 36 },
-        { name: "Arc long (Longbow)", attack: 37, crit: 5, ct: 36 },
-        { name: "Arc elfique (Elfin Bow)", attack: 43, crit: 5, ct: 36 },
-        { name: "Arc de Loxley (Loxley Bow)", attack: 49, crit: 5, ct: 36 },
-        { name: "Arc de pierre (Giant Stonebow)", attack: 55, crit: 5, ct: 36 },
-        { name: "Arc ardent (Burning Bow)", attack: 63, crit: 5, ct: 36, element: "fire" },
-        { name: "Arc de traître (Traitor's Bow)", attack: 82, crit: 5, ct: 36 },
-        { name: "Arc Yoichi (Yoichi Bow)", attack: 89, crit: 5, ct: 36 },
-        { name: "Arc Perseus (Perseus Bow)", attack: 92, crit: 5, ct: 36, element: "ice" },
-        { name: "Arc d'Artémis (Artemis Bow)", attack: 94, crit: 5, ct: 36, element: "earth" },
-        { name: "Sagittaire (Sagittarius)", attack: 97, crit: 5, ct: 36 },
-        { name: "Dhanusha", attack: 109, crit: 20, ct: 36 },
-        { name: "Moraine (Seitengrat)", attack: 224, crit: 25, ct: 10 }
-    ],
-    "Crossbows": [
-        { name: "Arbalète (Bowgun)", attack: 40, crit: 5, ct: 28 },
-        { name: "Arbalète en croix (Crossbow)", attack: 46, crit: 5, ct: 28 },
-        { name: "Arbalète de Paramina (Paramina Crossbow)", attack: 52, crit: 5, ct: 28 },
-        { name: "Arbalète recourbée (Recurve Crossbow)", attack: 58, crit: 5, ct: 28 },
-        { name: "Arbalète de chasse (Hunting Crossbow)", attack: 64, crit: 5, ct: 28 },
-        { name: "Pénétrateur (Penetrator)", attack: 70, crit: 5, ct: 28 },
-        { name: "Gastrophète (Gastrophetes)", attack: 76, crit: 5, ct: 28 },
-        { name: "Tula", attack: 91, crit: 5, ct: 28 }
-    ],
-    "Guns": [
-        { name: "Altair", attack: 6, crit: 5, ct: 50 },
-        { name: "Capella", attack: 10, crit: 5, ct: 50 },
-        { name: "Vega", attack: 14, crit: 5, ct: 50 },
-        { name: "Sirius", attack: 18, crit: 5, ct: 50 },
-        { name: "Betelgeuse", attack: 22, crit: 5, ct: 50 },
-        { name: "Ras Algethi", attack: 31, crit: 5, ct: 50 },
-        { name: "Aldebaran", attack: 39, crit: 5, ct: 50 },
-        { name: "Spica", attack: 46, crit: 5, ct: 50 },
-        { name: "Antares", attack: 54, crit: 5, ct: 50, element: "water" },
-        { name: "Arcturus", attack: 62, crit: 5, ct: 50, element: "wind" },
-        { name: "Fomalhaut", attack: 70, crit: 5, ct: 50, element: "dark" },
-        { name: "Mithuna", attack: 66, crit: 10, ct: 50 }
-    ],
-    "Hand-bombs": [
-        { name: "Hornito", attack: 50, combo: 0, ct: 35 },
-        { name: "Fumerolle (Fumarole)", attack: 58, combo: 0, ct: 35 },
-        { name: "Tumulus", attack: 66, combo: 0, ct: 35 },
-        { name: "Caldera", attack: 75, combo: 0, ct: 35 },
-        { name: "Volcano", attack: 85, combo: 0, ct: 35 },
-        { name: "Makara", attack: 96, combo: 0, ct: 35 }
-    ],
-    "Magick": [
-        // Black Magick
-        { name: "Feu (Fire)", attack: 25, combo: 0, ct: 25, element: "fire", type: "magick", castTime: 2.0 },
-        { name: "Foudre (Thunder)", attack: 25, combo: 0, ct: 25, element: "lightning", type: "magick", castTime: 2.0 },
-        { name: "Glace (Blizzard)", attack: 25, combo: 0, ct: 25, element: "ice", type: "magick", castTime: 2.0 },
-        { name: "Air (Aero)", attack: 25, combo: 0, ct: 25, element: "wind", type: "magick", castTime: 2.0 },
-        { name: "Eau (Aqua)", attack: 37, combo: 0, ct: 25, element: "water", type: "magick", castTime: 2.0 },
-        { name: "Feu 2 (Fira)", attack: 46, combo: 0, ct: 28, element: "fire", type: "magick", castTime: 2.5 },
-        { name: "Foudre 2 (Thundara)", attack: 46, combo: 0, ct: 28, element: "lightning", type: "magick", castTime: 2.5 },
-        { name: "Glace 2 (Blizzara)", attack: 46, combo: 0, ct: 28, element: "ice", type: "magick", castTime: 2.5 },
-        { name: "Air 2 (Aeroga)", attack: 57, combo: 0, ct: 30, element: "wind", type: "magick", castTime: 3.0 },
-        { name: "Bio", attack: 68, combo: 0, ct: 30, element: null, type: "magick", castTime: 3.0 },
-        { name: "Feu 3 (Firaga)", attack: 68, combo: 0, ct: 30, element: "fire", type: "magick", castTime: 3.0 },
-        { name: "Foudre 3 (Thundaga)", attack: 68, combo: 0, ct: 30, element: "lightning", type: "magick", castTime: 3.0 },
-        { name: "Glace 3 (Blizzaga)", attack: 68, combo: 0, ct: 30, element: "ice", type: "magick", castTime: 3.0 },
-        { name: "Choc (Shock)", attack: 133, combo: 0, ct: 38, element: null, type: "magick", castTime: 3.5 },
-        { name: "Fournaise (Ardor)", attack: 155, combo: 0, ct: 42, element: "fire", type: "magick", castTime: 4.0 },
-        { name: "Ravage (Scathe)", attack: 190, combo: 0, ct: 50, element: null, type: "magick", castTime: 5.0 },
-        { name: "Lumière (Flare)", attack: 163, combo: 0, ct: 48, element: null, type: "magick", castTime: 4.5 },
-        { name: "Fléau (Scourge)", attack: 142, combo: 0, ct: 40, element: null, type: "magick", castTime: 3.5 },
+let weaponData = {};
+let ammoData = {};
+let magickData = []; // Will hold the flat list of spells
 
-        // Arcane Magick
-        { name: "Ténèbres (Dark)", attack: 46, combo: 0, ct: 28, element: "dark", type: "magick", castTime: 2.5 },
-        { name: "Ténèbres 2 (Darkra)", attack: 91, combo: 0, ct: 32, element: "dark", type: "magick", castTime: 3.0 },
-        { name: "Ténèbres 3 (Darkga)", attack: 130, combo: 0, ct: 38, element: "dark", type: "magick", castTime: 3.5 },
-        { name: "Saignée (Drain)", attack: 60, combo: 0, ct: 20, element: "dark", type: "magick", castTime: 2.0 },
+let categoryData = {};
 
-        // White Magick (Healing & Holy)
-        { name: "Soin (Cure)", attack: 20, combo: 0, ct: 20, element: "holy", type: "heal", castTime: 1.5 },
-        { name: "Soin 2 (Cura)", attack: 45, combo: 0, ct: 24, element: "holy", type: "heal", castTime: 2.0 },
-        { name: "Soin 3 (Curaga)", attack: 85, combo: 0, ct: 28, element: "holy", type: "heal", castTime: 2.5 },
-        { name: "Soin 4 (Curaja)", attack: 145, combo: 0, ct: 32, element: "holy", type: "heal", castTime: 3.0 },
-        { name: "Soin 5 (Renew)", attack: 999, combo: 0, ct: 50, element: "holy", type: "heal", castTime: 4.0 }, // Full Heal
-        { name: "Saint (Holy)", attack: 145, combo: 0, ct: 40, element: "holy", type: "magick", castTime: 4.0 }
-    ],
-    "Technicks": [
-        { name: "1000 Épines (1000 Needles)", attack: 1000, combo: 0, ct: 35, type: "fixed", castTime: 2.0 },
-        { name: "Allonge (Telekinesis)", attack: 0, combo: 0, ct: 35, type: "telekinesis", castTime: 2.0 }, // Uses equipped weapon
-        { name: "Souffrance (Souleater)", attack: 0, combo: 0, ct: 30, type: "souleater", castTime: 2.0 }, // Uses equipped weapon * 1.4
-        { name: "Horologie (Horology)", attack: 0, combo: 0, ct: 40, type: "horology", castTime: 2.0 }, // Time factor
-        { name: "Voyageur (Traveller)", attack: 0, combo: 0, ct: 35, type: "traveller", castTime: 2.0 } // Step factor
-    ]
-};
+// Load data from JSON files
+async function loadGameData() {
+    try {
+        const [weaponsRes, ammoRes, magicRes, technicksRes, categoriesRes] = await Promise.all([
+            fetch('data/weapons.json'),
+            fetch('data/ammo.json'),
+            fetch('data/magic.json'),
+            fetch('data/technicks.json'),
+            fetch('data/categories.json')
+        ]);
 
-const ammoData = {
-    "Bows": [
-        { name: "Flèche (Onion Arrows)", attack: 1 },
-        { name: "Flèches de feu (Fiery Arrows)", attack: 3 },
-        { name: "Flèches jumelles (Parallel Arrows)", attack: 4 },
-        { name: "Flèches d'éclairs (Lightning Arrows)", attack: 5 },
-        { name: "Flèches empoisonnées (Poison Arrows)", attack: 6 },
-        { name: "Flèches d'assassin (Assassin's Arrows)", attack: 7 },
-        { name: "Flèches d'Artémis (Artemis Arrows)", attack: 8 }
-    ],
-    "Crossbows": [
-        { name: "Carreaux (Onion Bolts)", attack: 1 },
-        { name: "Carreaux longs (Long Bolts)", attack: 2 },
-        { name: "Carreaux de pierre (Stone Bolts)", attack: 3 },
-        { name: "Carreaux de plomb (Lead Bolts)", attack: 4 },
-        { name: "Carreaux noirs (Black Bolts)", attack: 5 },
-        { name: "Carreaux de temps (Time Bolts)", attack: 6 },
-        { name: "Carreaux Sanguine (Sanguine Bolts)", attack: 7 },
-        { name: "Carreaux de maître (Grand Bolts)", attack: 8 }
-    ],
-    "Guns": [
-        { name: "Balles (Onion Shot)", attack: 1 },
-        { name: "Balles d'eau (Water Shot)", attack: 2 },
-        { name: "Balles de boue (Mud Shot)", attack: 3 },
-        { name: "Balles d'argent (Silver Shot)", attack: 4 },
-        { name: "Balles noires (Dark Shot)", attack: 5 },
-        { name: "Balles de wyrmfeu (Wyrmfire Shot)", attack: 6 },
-        { name: "Balles de pierre (Stone Shot)", attack: 8 },
-        { name: "Perforatrice (Windslicer Shot)", attack: 4 }
-    ],
-    "Hand-bombs": [
-        { name: "Bombe (Onion Bombs)", attack: 1 },
-        { name: "Bombe empoisonnée (Poison Bombs)", attack: 2 },
-        { name: "Bombe étourdissante (Stun Bombs)", attack: 3 },
-        { name: "Bombe d'huile (Oil Bombs)", attack: 4 },
-        { name: "Bombe de chaos (Chaos Bombs)", attack: 5 },
-        { name: "Bombe puante (Stink Bombs)", attack: 6 },
-        { name: "Bombe d'eau (Water Bombs)", attack: 7 },
-        { name: "Castellanos", attack: 8 }
-    ]
-};
+        weaponData = await weaponsRes.json();
+        ammoData = await ammoRes.json();
+        magickData = await magicRes.json();
+        const technickData = await technicksRes.json();
+        categoryData = await categoriesRes.json();
 
-// Map categories to data keys
-const categoryMap = {
-    "sword": "Swords",
-    "greatsword": "Greatswords",
-    "katana": "Katana",
-    "ninja": "Ninja Swords",
-    "spear": "Spears",
-    "pole": "Poles",
-    "rod": "Rods",
-    "staff": "Staves",
-    "axe": "Axes",
-    "hammer": "Hammers",
-    "mace": "Maces",
-    "dagger": "Daggers",
-    "measure": "Measures",
-    "bow": "Bows",
-    "crossbow": "Crossbows",
-    'gun': 'Guns',
-    'handbomb': 'Hand-bombs'
-};
+        // Process Magick Data into weaponData categories
+        magickData.forEach(spell => {
+            const catKey = `magick-${spell.category}`;
+            if (!weaponData[catKey]) {
+                weaponData[catKey] = [];
+            }
+            weaponData[catKey].push(spell);
+        });
 
-const magickCategoryMap = {
-    'magick': 'Magick'
-};
+        // Process Technick Data
+        weaponData['technick'] = technickData;
 
-const technickCategoryMap = {
-    'technick': 'Technicks'
-};
+        // Initialize UI after data load
+        updateCategoryList();
+    } catch (error) {
+        console.error("Failed to load game data:", error);
+    }
+}
+
+// Call load function on init
+document.addEventListener('DOMContentLoaded', loadGameData);
 
 const weaponSelect = document.getElementById('weapon-select');
 const weaponCategory = document.getElementById('weapon-category');
@@ -328,117 +52,128 @@ const technickParams = document.getElementById('technick-params');
 const groupGameTime = document.getElementById('group-gametime');
 const groupSteps = document.getElementById('group-steps');
 
+// Details Elements
+
+
 // --- Dynamic Category Population ---
 function updateCategoryList() {
     const type = document.getElementById('item-type').value;
     weaponCategory.innerHTML = ''; // Clear existing
 
     if (type === 'weapon') {
-        const categories = [
-            { value: "unarmed", text: "Mains nues (Unarmed)" },
-            { value: "sword", text: "Épées (Swords)" },
-            { value: "greatsword", text: "Épées à deux mains (Greatswords)" },
-            { value: "katana", text: "Katanas" },
-            { value: "ninja", text: "Sabres Ninja (Ninja Swords)" },
-            { value: "spear", text: "Lances (Spears)" },
-            { value: "pole", text: "Bâtons de combat (Poles)" },
-            { value: "rod", text: "Bâtons (Rods)" },
-            { value: "staff", text: "Sceptres (Staves)" },
-            { value: "axe", text: "Haches (Axes)" },
-            { value: "hammer", text: "Marteaux (Hammers)" },
-            { value: "mace", text: "Masses (Maces)" },
-            { value: "dagger", text: "Dagues (Daggers)" },
-            { value: "measure", text: "Règles (Measures)" },
-            { value: "bow", text: "Arcs (Bows)" },
-            { value: "crossbow", text: "Arbalètes (Crossbows)" },
-            { value: "gun", text: "Fusils (Guns)" },
-            { value: "handbomb", text: "Bombes (Hand-bombs)" }
-        ];
-        categories.forEach(cat => {
-            const option = document.createElement('option');
-            option.value = cat.value;
-            option.textContent = cat.text;
-            weaponCategory.appendChild(option);
+        Object.keys(categoryData).forEach(key => {
+            if (key !== 'technick' && !key.startsWith('magick-')) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = categoryData[key].name;
+                weaponCategory.appendChild(option);
+            }
         });
     } else if (type === 'magick') {
-        const categories = [
-            { value: "magick-all", text: "Tous (All)" },
-            { value: "magick-heal", text: "Soin (Healing)" },
-            { value: "magick-fire", text: "Feu (Fire)" },
-            { value: "magick-ice", text: "Glace (Ice)" },
-            { value: "magick-thunder", text: "Foudre (Thunder)" },
-            { value: "magick-water", text: "Eau (Water)" },
-            { value: "magick-wind", text: "Vent (Wind)" },
-            { value: "magick-holy", text: "Sacré (Holy)" },
-            { value: "magick-dark", text: "Ténèbres (Dark)" },
-            { value: "magick-non", text: "Non-Élémentaire (Non-Elemental)" }
-        ];
-        categories.forEach(cat => {
-            const option = document.createElement('option');
-            option.value = cat.value;
-            option.textContent = cat.text;
-            weaponCategory.appendChild(option);
+        Object.keys(categoryData).forEach(key => {
+            if (key.startsWith('magick-')) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = categoryData[key].name;
+                weaponCategory.appendChild(option);
+            }
         });
     } else if (type === 'technick') {
         const option = document.createElement('option');
         option.value = "technick";
-        option.textContent = "Techniques (Technicks)";
+        option.textContent = categoryData['technick'].name;
         weaponCategory.appendChild(option);
     }
 
     updateWeaponList();
     weaponSelect.dispatchEvent(new Event('change'));
 }
-const criticalHitCheckbox = document.getElementById('critical-hit');
+
 
 // Populate weapon select based on category
 function updateWeaponList() {
     const category = weaponCategory.value;
     const type = document.getElementById('item-type').value;
 
-    // Determine data key
-    let dataKey = "";
+    // Update Category Description
+    const descBox = document.getElementById('category-description');
+    if (categoryData[category] && categoryData[category].description) {
+        descBox.textContent = categoryData[category].description;
+        descBox.style.display = 'block';
+    } else {
+        descBox.style.display = 'none';
+    }
+
+    // Update Category Details
+    const detailsBox = document.getElementById('category-details');
+    if (categoryData[category] && categoryData[category].details) {
+        const details = categoryData[category].details;
+        detailsBox.innerHTML = `
+            <div class="category-detail-item">
+                <span class="label">Attribut</span>
+                <span class="value">${details.attr}</span>
+            </div>
+            <div class="category-detail-item">
+                <span class="label">Portée</span>
+                <span class="value">${details.range}</span>
+            </div>
+            <div class="category-detail-item">
+                <span class="label">Recul</span>
+                <span class="value">${details.knockback}</span>
+            </div>
+            <div class="category-detail-item">
+                <span class="label">Type</span>
+                <span class="value">${details.type}</span>
+            </div>
+        `;
+        detailsBox.style.display = 'grid';
+    } else {
+        detailsBox.style.display = 'none';
+    }
+
+    // Clear existing options
+    weaponSelect.innerHTML = '';
+
+    // Add "Custom" only for weapons
     if (type === 'weapon') {
-        dataKey = categoryMap[category];
-    } else if (type === 'magick') {
-        dataKey = 'Magick'; // Always use 'Magick' data, but filter later
-    } else if (type === 'technick') {
-        dataKey = technickCategoryMap[category];
+        const customOption = document.createElement('option');
+        customOption.value = "custom";
+        customOption.textContent = "Arme Personnalisée";
+        weaponSelect.appendChild(customOption);
     }
 
-    // Clear existing options except "Custom"
-    weaponSelect.innerHTML = '<option value="custom">Arme Personnalisée</option>';
-
-    if (dataKey && weaponData[dataKey]) {
-        weaponData[dataKey].forEach(weapon => {
-            // Filter for Magick
-            if (type === 'magick') {
-                if (category === 'magick-heal' && weapon.type !== 'heal') return;
-                if (category === 'magick-fire' && weapon.element !== 'fire') return;
-                if (category === 'magick-ice' && weapon.element !== 'ice') return;
-                if (category === 'magick-thunder' && weapon.element !== 'lightning') return;
-                if (category === 'magick-water' && weapon.element !== 'water') return;
-                if (category === 'magick-wind' && weapon.element !== 'wind') return;
-                if (category === 'magick-holy' && (weapon.element !== 'holy' || weapon.type === 'heal')) return; // Exclude healing from offensive holy
-                if (category === 'magick-dark' && weapon.element !== 'dark') return;
-                if (category === 'magick-non' && weapon.element !== null && weapon.type !== 'heal') return; // Exclude elemental and healing
-            }
-
-            const option = document.createElement('option');
-            option.value = weapon.attack;
-            option.textContent = `${weapon.name} (Pow: ${weapon.attack}${weapon.element ? ', ' + weapon.element : ''})`;
-            option.dataset.crit = weapon.crit || 0;
-            option.dataset.element = weapon.element || "";
-            option.dataset.type = weapon.type || "weapon";
-            option.dataset.castTime = weapon.castTime || 0;
-            option.dataset.ct = weapon.ct || 35;
-            option.dataset.combo = weapon.combo || 0;
-            // Weapons can crit by default. Magick and Technicks cannot.
-            const canCritVal = (type === 'weapon') ? "true" : "false";
-            option.dataset.canCrit = canCritVal;
-            weaponSelect.appendChild(option);
-        });
+    // Get weapons directly from category key
+    let weaponsToDisplay = [];
+    if (weaponData[category]) {
+        weaponsToDisplay = weaponData[category];
     }
+
+    // Sort by attack power (useful for merged categories like axe_hammer)
+    weaponsToDisplay.sort((a, b) => a.attack - b.attack);
+
+    weaponsToDisplay.forEach(weapon => {
+        const option = document.createElement('option');
+        option.value = weapon.attack;
+        option.textContent = `${weapon.name} (Pow: ${weapon.attack}${weapon.element ? ', ' + weapon.element : ''})`;
+        option.dataset.crit = weapon.crit || 0;
+        option.dataset.element = weapon.element || "";
+        option.dataset.type = weapon.type || "weapon";
+        option.dataset.castTime = weapon.castTime || 0;
+        option.dataset.ct = weapon.ct || 35;
+        option.dataset.combo = weapon.combo || 0;
+
+        // Determine if it can crit (Weapons usually can, unless specified otherwise)
+        const canCritVal = (type === 'weapon') ? "true" : "false";
+        option.dataset.canCrit = canCritVal;
+
+        if (weapon.desc) option.dataset.desc = weapon.desc;
+        if (weapon.aoe) option.dataset.aoe = weapon.aoe;
+        if (weapon.range) option.dataset.range = weapon.range;
+        if (weapon.unblockable) option.dataset.unblockable = weapon.unblockable;
+        if (weapon.combo) option.dataset.combo = weapon.combo;
+
+        weaponSelect.appendChild(option);
+    });
 
     if (weaponSelect.options.length > 1) {
         weaponSelect.selectedIndex = 1;
@@ -448,7 +183,7 @@ function updateWeaponList() {
 
     // Update Ammo List
     try {
-        updateAmmoList(dataKey);
+        updateAmmoList(category);
     } catch (e) {
         console.error("Error in updateAmmoList:", e);
     }
@@ -477,9 +212,6 @@ function updateAmmoList(weaponType) {
 
 // Update attack input when a preset is selected
 weaponSelect.addEventListener('change', () => {
-    const critCheckbox = document.getElementById('critical-hit');
-    const critLabel = document.querySelector('label[for="critical-hit"]');
-
     if (weaponSelect.value !== 'custom') {
         weaponAttackInput.value = weaponSelect.value;
 
@@ -488,7 +220,7 @@ weaponSelect.addEventListener('change', () => {
         const selectedOption = weaponSelect.options[weaponSelect.selectedIndex];
 
         if (selectedOption) {
-            const critChance = selectedOption.dataset.crit;
+            const critChance = parseFloat(selectedOption.dataset.crit) || 0;
             const canCrit = selectedOption.dataset.canCrit === "true";
             const type = selectedOption.dataset.type;
 
@@ -505,18 +237,13 @@ weaponSelect.addEventListener('change', () => {
                 groupSteps.style.display = 'block';
             }
 
-            if (canCrit) {
-                critCheckbox.disabled = false;
-                if (critChance && critChance > 0) {
-                    critLabel.textContent = `Coup Critique (x2 Dégâts) - Chance: ${critChance}%`;
-                } else {
-                    critLabel.textContent = `Coup Critique (x2 Dégâts)`;
-                }
-            } else {
-                critCheckbox.disabled = true;
-                critCheckbox.checked = false;
-                critLabel.textContent = `Coup Critique (N/A)`;
-            }
+            const combo = parseInt(selectedOption.dataset.combo) || 0;
+
+
+
+
+
+
 
             // Update Damage Label for Healing
             const damageLabel = document.getElementById('damage-label');
@@ -535,11 +262,16 @@ weaponSelect.addEventListener('change', () => {
         }
     } else {
         // Custom weapon
-        critCheckbox.disabled = false;
-        critLabel.textContent = `Coup Critique (x2 Dégâts)`;
+
+
         document.getElementById('damage-label').textContent = "Dégâts par Coup";
         document.getElementById('dps-label').textContent = "DPS (Dégâts Par Seconde)";
         document.getElementById('dps-note').style.display = 'block';
+
+        // Hide Technick Params for Custom
+        technickParams.style.display = 'none';
+        groupGameTime.style.display = 'none';
+        groupSteps.style.display = 'none';
     }
 
     calculateDamage();
@@ -547,7 +279,7 @@ weaponSelect.addEventListener('change', () => {
 
 weaponCategory.addEventListener('change', () => {
     updateWeaponList();
-    calculateDamage();
+    weaponSelect.dispatchEvent(new Event('change'));
 });
 
 ammoSelect.addEventListener('change', calculateDamage);
@@ -582,7 +314,7 @@ function getEnemyStats() {
     return {
         def: parseInt(document.getElementById('enemy-def').value) || 0,
         mdef: parseInt(document.getElementById('enemy-mdef').value) || 0,
-        resist: parseFloat(document.getElementById('enemy-resist').value) || 1
+        resist: document.getElementById('enemy-resist').value !== "" ? parseFloat(document.getElementById('enemy-resist').value) : 1
     };
 }
 
@@ -623,7 +355,7 @@ function getWeaponInfo() {
         return {
             category,
             atk: unarmedAtk,
-            inherentCritChance: 5,
+            inherentCritChance: 0,
             ct: 25, // Unarmed CT
             combo: 0, // Unarmed doesn't combo by default unless with Genji/HP critical which is handled in DPS logic
             element: null,
@@ -770,62 +502,41 @@ const DamageFormulas = {
         };
     },
     technickHorology: (lvl, minutes) => {
-        // Damage = (Minutes % 10) * 2^Level (Rough approximation, actual factor varies)
-        // Actual FFXII: Factor depends on Minutes' ones digit.
-        // 0: 2, 1: 4, 2: 8, 3: 16, 4: 32, 5: 64, 6: 128, 7: 256, 8: 512, 9: 1024? No that's too high.
-        // Let's use a simplified factor map for now or the user provided formula if any.
-        // User said: "horlogerie fait des dmg en fonction du temps de jeu"
-        // Wiki: Damage = Level * Factor. Factor determined by Minutes ones digit.
-        // 0: 2, 1: 4, 2: 8, 3: 16, 4: 32, 5: 64, 6: 128, 7: 256, 8: 512, 9: 1024?
-        // Wait, 1024 * 99 = 100k dmg? Cap is 9999 (or break limit).
-        // Let's assume standard factors: 2^(Minutes % 10) might be too strong if it goes to 9.
-        // Let's implement: Damage = Level * (2 ^ (Minutes % 10))
-        const factor = Math.pow(2, minutes % 10);
+        // Damage = Level * (0.5 * (Minutes % 10)^2)
+        const factor = 0.5 * Math.pow(minutes % 10, 2);
         const dmg = lvl * factor;
         return {
             min: dmg,
             max: dmg,
-            formula: `Niveau x 2^(Minutes % 10) = ${lvl} x ${factor}`
+            formula: `Niveau x (0.5 x (Minutes % 10)^2)`
         };
     },
     technickTraveller: (steps) => {
-        // Damage = Steps % 1000 (0 to 999)
-        // Actually it's total steps, damage is 0-9999 usually?
-        // FFXII TZA: Damage = Total Steps % 1000 * 1?
-        // Let's stick to: Steps % 10000? No, usually 1000.
-        // Wiki: "Deals damage equal to the total number of steps taken modulo 1000." -> Max 999 damage? That's weak.
-        // Wait, maybe it's 10 * (Steps % 1000)?
-        // Let's use: Steps % 10000 (Max 9999) seems more likely for a useful skill.
-        // Or maybe it is just Steps % 1000.
-        // Let's use Steps % 10000 for now to allow big damage.
-        const dmg = steps % 10000;
+        // Steps % 1000
+        const stepMod = steps % 1000;
+        let multiplier = 1;
+        if (stepMod >= 0 && stepMod <= 99) multiplier = 1;
+        else if (stepMod >= 100 && stepMod <= 499) multiplier = 2;
+        else if (stepMod >= 500 && stepMod <= 989) multiplier = 3;
+        else if (stepMod >= 990 && stepMod <= 999) multiplier = 10;
+
+        const dmg = stepMod * multiplier;
         return {
             min: dmg,
             max: dmg,
-            formula: `Pas % 10000`
+            formula: `(Pas % 1000) x Multiplicateur (${multiplier})`
         };
     },
     technickSouleater: (atk, enemyDef) => {
-        // (Atk * 1.4) - Def
-        const dmg = (atk * 1.4) - enemyDef;
+        // (Atk * 1.7) - Ignores Def
+        const dmg = atk * 1.7;
         return {
             min: Math.max(1, dmg),
             max: Math.max(1, dmg),
-            formula: `(ATK x 1.4) - DEF`
+            formula: `ATK x 1.7 (Ignore Def)`
         };
     },
-    technickTelekinesis: (atk, enemyDef) => {
-        // Ranged attack with equipped weapon.
-        // Treats as Ranged Fixed for now? Or just standard weapon formula?
-        // Usually it uses the weapon's damage formula but makes it ranged.
-        // For simplicity, let's treat it as (Atk - Def) * Random?
-        // Let's use a basic physical formula: (Atk - Def) * 1
-        const dmg = Math.max(1, atk - enemyDef);
-        return {
-            min: dmg,
-            max: dmg * 1.125,
-        };
-    }
+
 };
 
 function calculateBaseDamage(stats, enemy, weapon) {
@@ -845,8 +556,6 @@ function calculateBaseDamage(stats, enemy, weapon) {
             result = DamageFormulas.technickTraveller(stats.totalSteps);
         } else if (weapon.type === 'souleater') {
             result = DamageFormulas.technickSouleater(weapon.atk, enemy.def);
-        } else if (weapon.type === 'telekinesis') {
-            result = DamageFormulas.technickTelekinesis(weapon.atk, enemy.def);
         } else {
             result = { min: 0, max: 0, formula: "Non implémenté" };
         }
@@ -856,7 +565,7 @@ function calculateBaseDamage(stats, enemy, weapon) {
         result = DamageFormulas.meleePole(weapon.atk, enemy.mdef, stats.str, stats.level);
     } else if (['mace', 'rod', 'staff'].includes(weapon.category)) {
         result = DamageFormulas.meleeMag(weapon.atk, enemy.def, stats.mag, stats.level);
-    } else if (['axe', 'hammer', 'handbomb'].includes(weapon.category)) {
+    } else if (['axe', 'hammer', 'axe_hammer', 'handbomb'].includes(weapon.category)) {
         result = DamageFormulas.meleeVit(weapon.atk, enemy.def, stats.vit, stats.level);
     } else if (weapon.category === 'katana') {
         result = DamageFormulas.meleeKatana(weapon.atk, enemy.def, stats.str, stats.mag, stats.level);
@@ -934,9 +643,20 @@ function calculateDPSMetrics(baseDmg, weapon, stats) {
 
     // 3. Combo Rate
     let comboRate = weapon.combo;
-    if (stats.hasGenji) comboRate *= 1.8;
-    if (stats.isCriticalHp) comboRate += 20;
-    comboRate = Math.min(comboRate, 100);
+    const comboCategories = ['unarmed', 'sword', 'greatsword', 'katana', 'ninja', 'spear', 'pole', 'rod', 'staff', 'axe_hammer', 'mace', 'dagger'];
+
+    if (comboCategories.includes(weapon.category)) {
+        if (stats.hasGenji) comboRate *= 1.8;
+        if (stats.isCriticalHp) comboRate += 20;
+        comboRate = Math.min(comboRate, 100);
+    } else {
+        comboRate = 0;
+    }
+
+    // Enforce Exclusivity: If weapon can combo (is in combo category), it cannot crit.
+    if (comboCategories.includes(weapon.category)) {
+        weapon.inherentCritChance = 0;
+    }
 
     // 4. Average Hits
     let avgHits = 1;
@@ -956,7 +676,10 @@ function calculateDPSMetrics(baseDmg, weapon, stats) {
         dps: dps,
         chargeTime: chargeTime,
         cycleTime: cycleTime,
-        avgHits: avgHits
+        avgHits: avgHits,
+        comboRate: comboRate,
+        actionDamage: dpsAvgDmg * avgHits,
+        critDamage: dpsAvgDmg * 2 // Approx x2 for display
     };
 }
 
@@ -965,18 +688,13 @@ function calculateDamage() {
     const stats = getCharacterStats();
     const enemy = getEnemyStats();
     const weapon = getWeaponInfo();
-    const isCriticalHit = document.getElementById('critical-hit').checked;
 
     // 1. Calculate Base Damage
     const baseDmg = calculateBaseDamage(stats, enemy, weapon);
 
     // 2. Calculate Display Damage (Single Hit)
-    // Apply multiplier + optional critical hit (checkbox)
-    let displayMultiplier = baseDmg.multiplier;
-    if (isCriticalHit) displayMultiplier *= 2.0;
-
-    const displayMin = baseDmg.min * displayMultiplier;
-    const displayMax = baseDmg.max * displayMultiplier;
+    const displayMin = baseDmg.min * baseDmg.multiplier;
+    const displayMax = baseDmg.max * baseDmg.multiplier;
     const displayAvg = (displayMin + displayMax) / 2;
 
     // 3. Calculate DPS Metrics
@@ -991,7 +709,41 @@ function calculateDamage() {
     document.getElementById('dps-value').textContent = Math.floor(dpsMetrics.dps).toLocaleString();
     document.getElementById('charge-time').textContent = dpsMetrics.chargeTime.toFixed(2) + 's';
     document.getElementById('cycle-time').textContent = dpsMetrics.cycleTime.toFixed(2) + 's';
-    document.getElementById('avg-hits').textContent = dpsMetrics.avgHits.toFixed(2);
+    // Dynamic Display: Combo vs Crit
+    const labelChance = document.getElementById('label-chance-type');
+    const valueChance = document.getElementById('dps-chance-value');
+    const labelExtra = document.getElementById('label-extra-type');
+    const valueExtra = document.getElementById('dps-extra-value');
+
+    // Check if weapon is in a combo category
+    const comboCategories = ['unarmed', 'sword', 'greatsword', 'katana', 'ninja', 'spear', 'pole', 'rod', 'staff', 'axe_hammer', 'mace', 'dagger'];
+    const isComboWeapon = comboCategories.includes(weapon.category);
+
+    if (isComboWeapon) {
+        // Combo Mode
+        labelChance.textContent = "Chance Combo:";
+        valueChance.textContent = Math.floor(dpsMetrics.comboRate) + '%';
+
+        labelExtra.textContent = "Moy. Coups:";
+        valueExtra.textContent = dpsMetrics.avgHits.toFixed(2);
+    } else {
+        // Crit Mode (Default for others)
+        labelChance.textContent = "Chance Critique:";
+        valueChance.textContent = weapon.inherentCritChance + '%';
+
+        labelExtra.textContent = "Dégâts Critique:";
+        // Calculate Crit Damage (using x2 assumption for display)
+        // We use the displayAvg * 2 for consistency with previous "Crit Damage" block
+        const critDmg = Math.floor(displayAvg * 2);
+        valueExtra.textContent = critDmg.toLocaleString();
+    }
+
+    document.getElementById('dmg-per-action').textContent = Math.floor(dpsMetrics.actionDamage).toLocaleString();
+
+    // 5. Update Special Stats
+
+
+
 }
 
 // --- Event Listeners ---
@@ -1008,6 +760,11 @@ document.getElementById('enemy-resist').addEventListener('change', calculateDama
 
 // Type Selector Events
 document.getElementById('item-type').addEventListener('change', () => {
+    // Hide Technick params by default when switching types
+    technickParams.style.display = 'none';
+    groupGameTime.style.display = 'none';
+    groupSteps.style.display = 'none';
+
     updateCategoryList();
     calculateDamage();
 });

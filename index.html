@@ -84,6 +84,13 @@
                             <!-- Populated by script -->
                         </select>
                     </div>
+                    <div class="description-box" id="category-description"
+                        style="display: none; margin-bottom: 15px; font-style: italic; color: #ccc;">
+                        <!-- Description populated by script -->
+                    </div>
+                    <div id="category-details" class="category-details-grid" style="display: none;">
+                        <!-- Details populated by script -->
+                    </div>
                     <div class="input-group">
                         <label for="weapon-select">Arme Prédéfinie</label>
                         <select id="weapon-select">
@@ -112,10 +119,7 @@
                         <label for="weapon-attack">Attaque</label>
                         <input type="number" id="weapon-attack" value="10" min="0" max="255">
                     </div>
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="critical-hit">
-                        <label for="critical-hit">Coup Critique (x2 Dégâts)</label>
-                    </div>
+
                 </section>
 
                 <!-- Enemy Stats Section -->
@@ -156,8 +160,16 @@
                             <span class="value" id="cycle-time">0.00s</span>
                         </div>
                         <div class="detail-item">
-                            <span class="label">Moy. Coups (Combo):</span>
-                            <span class="value" id="avg-hits">1.00</span>
+                            <span class="label" id="label-chance-type">Chance Combo:</span>
+                            <span class="value" id="dps-chance-value">0%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label" id="label-extra-type">Moy. Coups:</span>
+                            <span class="value" id="dps-extra-value">1.00</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Dégâts/Action:</span>
+                            <span class="value" id="dmg-per-action">0</span>
                         </div>
                     </div>
                     <div class="dps-note">
@@ -208,6 +220,13 @@
                         <p>Formule: <span id="formula-text">-</span></p>
                     </div>
                 </div>
+
+                <div id="special-stats-container" class="special-stats-grid">
+
+
+                </div>
+
+
             </div>
         </main>
     </div>

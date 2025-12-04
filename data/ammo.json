@@ -1,0 +1,134 @@
+{
+  "bow": [
+    {
+      "name": "Flèche (Onion Arrows)",
+      "attack": 1
+    },
+    {
+      "name": "Flèches de feu (Fiery Arrows)",
+      "attack": 3
+    },
+    {
+      "name": "Flèches jumelles (Parallel Arrows)",
+      "attack": 4
+    },
+    {
+      "name": "Flèches d'éclairs (Lightning Arrows)",
+      "attack": 5
+    },
+    {
+      "name": "Flèches empoisonnées (Poison Arrows)",
+      "attack": 6
+    },
+    {
+      "name": "Flèches d'assassin (Assassin's Arrows)",
+      "attack": 7
+    },
+    {
+      "name": "Flèches d'Artémis (Artemis Arrows)",
+      "attack": 8
+    }
+  ],
+  "crossbow": [
+    {
+      "name": "Carreaux (Onion Bolts)",
+      "attack": 1
+    },
+    {
+      "name": "Carreaux longs (Long Bolts)",
+      "attack": 2
+    },
+    {
+      "name": "Carreaux de pierre (Stone Bolts)",
+      "attack": 3
+    },
+    {
+      "name": "Carreaux de plomb (Lead Bolts)",
+      "attack": 4
+    },
+    {
+      "name": "Carreaux noirs (Black Bolts)",
+      "attack": 5
+    },
+    {
+      "name": "Carreaux de temps (Time Bolts)",
+      "attack": 6
+    },
+    {
+      "name": "Carreaux Sanguine (Sanguine Bolts)",
+      "attack": 7
+    },
+    {
+      "name": "Carreaux de maître (Grand Bolts)",
+      "attack": 8
+    }
+  ],
+  "gun": [
+    {
+      "name": "Balles (Onion Shot)",
+      "attack": 1
+    },
+    {
+      "name": "Balles d'eau (Water Shot)",
+      "attack": 2
+    },
+    {
+      "name": "Balles de boue (Mud Shot)",
+      "attack": 3
+    },
+    {
+      "name": "Balles d'argent (Silver Shot)",
+      "attack": 4
+    },
+    {
+      "name": "Balles noires (Dark Shot)",
+      "attack": 5
+    },
+    {
+      "name": "Balles de wyrmfeu (Wyrmfire Shot)",
+      "attack": 6
+    },
+    {
+      "name": "Balles de pierre (Stone Shot)",
+      "attack": 8
+    },
+    {
+      "name": "Perforatrice (Windslicer Shot)",
+      "attack": 4
+    }
+  ],
+  "handbomb": [
+    {
+      "name": "Bombe (Onion Bombs)",
+      "attack": 1
+    },
+    {
+      "name": "Bombe empoisonnée (Poison Bombs)",
+      "attack": 2
+    },
+    {
+      "name": "Bombe étourdissante (Stun Bombs)",
+      "attack": 3
+    },
+    {
+      "name": "Bombe d'huile (Oil Bombs)",
+      "attack": 4
+    },
+    {
+      "name": "Bombe de chaos (Chaos Bombs)",
+      "attack": 5
+    },
+    {
+      "name": "Bombe puante (Stink Bombs)",
+      "attack": 6
+    },
+    {
+      "name": "Bombe d'eau (Water Bombs)",
+      "attack": 7
+    },
+    {
+      "name": "Castellanos",
+      "attack": 8
+    }
+  ]
+}

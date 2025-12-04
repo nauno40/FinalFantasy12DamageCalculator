@@ -1,0 +1,232 @@
+{
+    "unarmed": {
+        "name": "Mains nues",
+        "description": "",
+        "details": {
+            "attr": "Force (STR)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    },
+    "sword": {
+        "name": "Épées à une main",
+        "description": "Les épées à une main possèdent un temps de charge relativement élevé. En contrepartie, elles autorisent leur porteur à s’équiper d’un bouclier.",
+        "details": {
+            "attr": "Force (STR)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "Combo"
+        }
+    },
+    "greatsword": {
+        "name": "Épées à deux mains",
+        "description": "Les épées à deux mains empêchent le port d’un bouclier mais se distinguent par leur insigne puissance. Notez qu’il existe trois épées à deux mains dont vous pouvez vous équiper sans débloquer de permis.",
+        "details": {
+            "attr": "Force (STR)",
+            "range": "Mêlée",
+            "knockback": "Oui",
+            "type": "Combo"
+        }
+    },
+    "katana": {
+        "name": "Katanas",
+        "description": "Les dégâts qu’ils infligent étant basés sur la Force et la Magie de leur porteur, les katanas conviennent tout aussi bien aux mages qu’aux cogneurs. La probabilité qu’ils infligent des combos est élevée.",
+        "details": {
+            "attr": "Force (STR) & Magie (MAG)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "Combo"
+        }
+    },
+    "ninja": {
+        "name": "Sabres Ninja",
+        "description": "Rapides, capables d’infliger régulièrement des combos et procurant à leur porteur un bonus appréciable en Parade, les sabres de ninja présentent cependant un inconvénient majeur : ils sont tous associés aux Ténèbres, un élément avec lequel beaucoup de monstres ont des affinités. Par conséquent, prévoyez une arme de rechange pour tout personnage qui manie un sabre de ninja.",
+        "details": {
+            "attr": "Force (STR) & Vitesse (SPD)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "Combo"
+        }
+    },
+    "spear": {
+        "name": "Lances",
+        "description": "Puissance et faible temps de charge font des lances des armes de choix pour les cogneurs.",
+        "details": {
+            "attr": "Force (STR)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "Combo"
+        }
+    },
+    "pole": {
+        "name": "Bâtons de combat",
+        "description": "Les bâtons de combat infligent des dégâts dépendant de la Défense magique (et non de la Défense) de la cible. Ils gagnent donc à être utilisés sur les créatures physiquement fortes plutôt que sur les adeptes de la magie. Notez au passage que c’est l’altération d’état Barrière (et non pas Bouclier) qui réduit leur impact.",
+        "details": {
+            "attr": "Force (STR) vs Def Mag",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "Combo"
+        }
+    },
+    "rod": {
+        "name": "Bâtons",
+        "description": "Armes de mage par excellence, les bâtons améliorent la Magie et le total de PM de leur porteur. N’hésitez pas à frapper directement vos propres personnages avec les bâtons qui infligent des altérations d’état positives à leur cible.",
+        "details": {
+            "attr": "Magie (MAG)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    },
+    "staff": {
+        "name": "Sceptres",
+        "description": "Les sceptres améliorent la Magie de leur porteur. Certains augmentent également les dégâts des attaques basées sur un élément précis.",
+        "details": {
+            "attr": "Magie (MAG)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    },
+    "axe_hammer": {
+        "name": "Haches & Marteaux",
+        "description": "La puissance qu’affichent ces armes sur le papier ne se retranscrit pas toujours sur le terrain. Elles infligent en effet des dégâts déterminés aléatoirement, enchaînant au petit bonheur la chance coups dévastateurs et misérables chiquenaudes.",
+        "details": {
+            "attr": "Vigueur (VIT) (Aléatoire)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "Combo"
+        }
+    },
+    "mace": {
+        "name": "Masses",
+        "description": "Avec la Magie comme attribut déterminant, les masses sont avant tout destinées aux mages qui ne rechignent pas à attaquer leurs adversaires au corps à corps.",
+        "details": {
+            "attr": "Magie (MAG)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "Combo"
+        }
+    },
+    "dagger": {
+        "name": "Dagues",
+        "description": "Les dagues autorisent leur porteur à s’équiper d’un bouclier. Si elles ne brillent pas par leur puissance, elles se distinguent par un temps de charge réduit et une bonne propension à effectuer des combos.",
+        "details": {
+            "attr": "Force (STR) & Vitesse (SPD)",
+            "range": "Mêlée",
+            "knockback": "Non",
+            "type": "Combo"
+        }
+    },
+    "measure": {
+        "name": "Règles",
+        "description": "Comme les fusils, les instruments de mesure infligent des dégâts qui ne dépendent d’aucun attribut particulier (ni de la Défense de la cible, ni par exemple de la Force de l’assaillant). Utilisez ces armes principalement « contre » vos propres personnages : elles sont à même de conférer une altération d’état positive à leur cible très fréquemment.",
+        "details": {
+            "attr": "Aucun (Fixe)",
+            "range": "Distance",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    },
+    "bow": {
+        "name": "Arcs",
+        "description": "Les arcs requièrent des flèches dans la case Auxiliaire du menu Equipement. Si les arcs en eux-mêmes ne jouissent d’aucune propriété spéciale, les flèches sont capables d’infliger diverses altérations d’état ou des dégâts élémentaires.",
+        "details": {
+            "attr": "Force (STR) & Vitesse (SPD)",
+            "range": "Distance",
+            "knockback": "Oui",
+            "type": "Critique"
+        }
+    },
+    "crossbow": {
+        "name": "Arbalètes",
+        "description": "Les arbalètes requièrent des carreaux dans la case Auxiliaire du menu Equipement, carreaux qui ajoutent pour la plupart une altération d’état à l’attaque. Les arbalètes conviennent parfaitement aux cogneurs dans la mesure où leur attribut déterminant est la Force.",
+        "details": {
+            "attr": "Force (STR)",
+            "range": "Distance",
+            "knockback": "Oui",
+            "type": "Critique"
+        }
+    },
+    "gun": {
+        "name": "Fusils",
+        "description": "Les fusils requièrent des balles dans la case Auxiliaire du menu Equipement. Certaines provoquent des altérations d’état, là où d’autres jouissent d’une propriété élémentaire. Malgré leur lenteur, les fusils se distinguent en deux domaines : ils font toujours mouche, et infligent des dégâts indépendamment de la Défense de leur cible – ce qui en fait des armes de choix contre les ennemis fortement cuirassés.",
+        "details": {
+            "attr": "Aucun (Fixe)",
+            "range": "Distance",
+            "knockback": "Oui",
+            "type": "Critique"
+        }
+    },
+    "handbomb": {
+        "name": "Bombes",
+        "description": "Les lance-bombes requièrent des bombes dans la case Auxiliaire du menu Equipement, dont certaines ajoutent parfois un effet à l’attaque. Comme les haches et les marteaux, ces armes infligent des dégâts aléatoires.",
+        "details": {
+            "attr": "Vigueur (VIT) (Aléatoire)",
+            "range": "Distance",
+            "knockback": "Oui",
+            "type": "N/A"
+        }
+    },
+    "magick-white": {
+        "name": "Magie Blanche",
+        "description": "Magie Blanche : Soins et sorts sacrés.",
+        "details": {
+            "attr": "Magie (MAG)",
+            "range": "Distance",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    },
+    "magick-black": {
+        "name": "Magie Noire",
+        "description": "Magie Noire : Sorts offensifs élémentaires.",
+        "details": {
+            "attr": "Magie (MAG)",
+            "range": "Distance",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    },
+    "magick-arcane": {
+        "name": "Magie Arcane",
+        "description": "Magie Arcane : Sorts de Ténèbres et absorption.",
+        "details": {
+            "attr": "Magie (MAG)",
+            "range": "Distance",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    },
+    "magick-time": {
+        "name": "Magie Temporelle",
+        "description": "Magie Temporelle : Altérations de temps et d'espace (Non implémenté).",
+        "details": {
+            "attr": "Magie (MAG)",
+            "range": "Distance",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    },
+    "magick-green": {
+        "name": "Magie Verte",
+        "description": "Magie Verte : Altérations d'état (Non implémenté).",
+        "details": {
+            "attr": "Magie (MAG)",
+            "range": "Distance",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    },
+    "technick": {
+        "name": "Techniques (Technicks)",
+        "description": "Techniques spéciales. Dégâts souvent fixes ou basés sur des facteurs uniques.",
+        "details": {
+            "attr": "Variable",
+            "range": "Variable",
+            "knockback": "Non",
+            "type": "N/A"
+        }
+    }
+}
