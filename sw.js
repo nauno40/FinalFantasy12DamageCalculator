@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ff12-calc-v1';
+const CACHE_NAME = 'ff12-calc-v2';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
