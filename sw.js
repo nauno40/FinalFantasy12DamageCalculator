@@ -16,12 +16,14 @@ const ASSETS_TO_CACHE = [
 
 // Install Event - Cache Assets
 self.addEventListener('install', (event) => {
+    self.skipWaiting(); // Force waiting service worker to become active
     event.waitUntil(
         caches.open(CACHE_NAME)
             .then((cache) => {
                 console.log('[Service Worker] Caching all: app shell and content');
                 return cache.addAll(ASSETS_TO_CACHE);
             })
+            .catch(err => console.error('[Service Worker] Cache failed:', err))
     );
 });
 
@@ -49,6 +51,6 @@ self.addEventListener('activate', (event) => {
                     return caches.delete(key);
                 }
             }));
-        })
+        }).then(() => self.clients.claim()) // Take control of all clients immediately
     );
 });
