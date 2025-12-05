@@ -251,11 +251,20 @@ const Calculator = {
             }
         }
 
+        // PS2 Damage Cap: 9999
+        // We apply the multiplier first, then clamp.
+        const finalMin = Math.min(9999, result.min * multiplier);
+        const finalMax = Math.min(9999, result.max * multiplier);
+        const finalAvg = (finalMin + finalMax) / 2;
+
         return {
-            min: result.min,
+            min: result.min, // Return raw base for debug if needed, but we use clamped for display
             max: result.max,
-            avg: (result.min + result.max) / 2,
+            avg: result.avg, // Raw avg
             multiplier: multiplier,
+            finalMin: finalMin,
+            finalMax: finalMax,
+            finalAvg: finalAvg,
             formula: result.formula
         };
     },
@@ -309,8 +318,29 @@ const Calculator = {
         }
 
         // 5. DPS
-        const dpsMultiplier = baseDmg.multiplier * (1 + (weapon.inherentCritChance / 100));
-        const dpsAvgDmg = baseDmg.avg * dpsMultiplier;
+        // Use the capped average damage for DPS calculation
+        const dpsMultiplier = 1 + (weapon.inherentCritChance / 100); // Crit multiplier on top of base
+        // Note: Crit damage is also capped at 9999 in PS2? 
+        // Yes, single hits are capped. So if a crit would exceed 9999, it's still 9999.
+        // But here we are calculating average.
+        // If base avg is already 9999, crit doesn't add much unless it bypasses cap (which it doesn't in PS2 usually).
+        // For simplicity, let's apply crit to the capped average, but clamp the result again?
+        // Actually, crit is a separate hit or a modifier? In FF12, crit is just a damage multiplier (x2) or a separate mechanic?
+        // In FF12, "Critical Hit" for weapons (bows etc) is just a chance to deal x2 damage.
+        // If that x2 damage exceeds 9999, it is capped at 9999.
+
+        let dpsAvgDmg = baseDmg.finalAvg;
+
+        // If weapon can crit
+        if (weapon.inherentCritChance > 0) {
+            // Weighted average: (1 - crit%) * Normal + crit% * Crit
+            // Normal is finalAvg.
+            // Crit is Math.min(9999, finalAvg * 2) roughly (using avg for simplicity)
+            const normalDmg = baseDmg.finalAvg;
+            const critDmg = Math.min(9999, baseDmg.finalAvg * 2); // Cap crit damage too
+            dpsAvgDmg = (normalDmg * (1 - weapon.inherentCritChance / 100)) + (critDmg * (weapon.inherentCritChance / 100));
+        }
+
         const dps = (dpsAvgDmg * avgHits) / cycleTime;
 
         return {
@@ -320,7 +350,7 @@ const Calculator = {
             avgHits: avgHits,
             comboRate: comboRate,
             actionDamage: dpsAvgDmg * avgHits,
-            critDamage: dpsAvgDmg * 2, // Approx x2 for display
+            critDamage: Math.min(9999, baseDmg.finalAvg * 2), // Cap display crit
             isComboWeapon: isComboCategory
         };
     }
@@ -566,10 +596,10 @@ const UIManager = {
     },
 
     updateDisplay(baseDmg, dpsMetrics, weapon) {
-        // Display Damage
-        const displayMin = baseDmg.min * baseDmg.multiplier;
-        const displayMax = baseDmg.max * baseDmg.multiplier;
-        const displayAvg = (displayMin + displayMax) / 2;
+        // Display Damage (Capped)
+        const displayMin = baseDmg.finalMin;
+        const displayMax = baseDmg.finalMax;
+        const displayAvg = baseDmg.finalAvg;
 
         this.elements.dmgMin.textContent = Math.floor(displayMin).toLocaleString();
         this.elements.dmgMax.textContent = Math.floor(displayMax).toLocaleString();
@@ -592,8 +622,8 @@ const UIManager = {
             this.elements.labelChance.textContent = "Chance Critique:";
             this.elements.dpsChanceValue.textContent = weapon.inherentCritChance + '%';
             this.elements.labelExtra.textContent = "Dégâts Critique:";
-            const critDmg = Math.floor(displayAvg * 2);
-            this.elements.dpsExtraValue.textContent = critDmg.toLocaleString();
+            const critDmg = dpsMetrics.critDamage;
+            this.elements.dpsExtraValue.textContent = Math.floor(critDmg).toLocaleString();
         }
     },
 

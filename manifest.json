@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#1a1a1a",
     "theme_color": "#ffd700",
-    "description": "Calculateur de dégâts pour Final Fantasy XII The Zodiac Age.",
+    "description": "Calculateur de dégâts pour Final Fantasy XII.",
     "icons": [
         {
             "src": "assets/icon.png",

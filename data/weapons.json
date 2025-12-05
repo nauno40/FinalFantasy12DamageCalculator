@@ -316,14 +316,8 @@
     },
     {
       "name": "Masamune",
-      "attack": 111,
+      "attack": 93,
       "combo": 40,
-      "ct": 30
-    },
-    {
-      "name": "Kumbha",
-      "attack": 117,
-      "combo": 35,
       "ct": 30
     }
   ],
@@ -354,26 +348,20 @@
     },
     {
       "name": "Iga",
-      "attack": 75,
+      "attack": 67,
       "combo": 19,
       "ct": 24
     },
     {
       "name": "Orochi",
-      "attack": 84,
+      "attack": 72,
       "combo": 20,
       "ct": 24
     },
     {
       "name": "Yagyu",
-      "attack": 98,
+      "attack": 80,
       "combo": 22,
-      "ct": 24
-    },
-    {
-      "name": "Mesa",
-      "attack": 102,
-      "combo": 32,
       "ct": 24
     }
   ],
@@ -463,7 +451,7 @@
     },
     {
       "name": "Lance du Zodiaque (Zodiac Spear)",
-      "attack": 141,
+      "attack": 150,
       "combo": 4,
       "ct": 28
     }
@@ -522,12 +510,6 @@
       "name": "Moustache de baleine (Whale Whisker)",
       "attack": 108,
       "combo": 12,
-      "ct": 25
-    },
-    {
-      "name": "Kanya",
-      "attack": 112,
-      "combo": 35,
       "ct": 25
     }
   ],
@@ -773,17 +755,11 @@
       "ct": 22
     },
     {
-      "name": "Shikari Nagasa",
+      "name": "Danjuro",
       "attack": 80,
       "combo": 7,
       "ct": 22,
       "element": "water"
-    },
-    {
-      "name": "Mina",
-      "attack": 104,
-      "combo": 15,
-      "ct": 22
     }
   ],
   "measure": [
@@ -901,29 +877,16 @@
     },
     {
       "name": "Arc d'Artémis (Artemis Bow)",
-      "attack": 94,
-      "crit": 5,
+      "attack": 87,
+      "combo": 5,
       "ct": 36,
       "element": "earth"
     },
     {
       "name": "Sagittaire (Sagittarius)",
-      "attack": 97,
-      "crit": 5,
+      "attack": 93,
+      "combo": 5,
       "ct": 36
-    },
-    {
-      "name": "Dhanusha",
-      "attack": 109,
-      "crit": 20,
-      "ct": 36
-    },
-    {
-      "name": "Moraine (Seitengrat)",
-      "attack": 224,
-      "crit": 25,
-      "ct": 10,
-      "range": "Longue"
     }
   ],
   "crossbow": [
@@ -1041,19 +1004,10 @@
     },
     {
       "name": "Fomalhaut",
-      "attack": 70,
+      "attack": 50,
       "crit": 5,
       "ct": 50,
       "element": "dark"
-    },
-    {
-      "name": "Mithuna",
-      "attack": 66,
-      "crit": 10,
-      "ct": 50,
-      "range": "Longue",
-      "unblockable": true,
-      "desc": "Ignore la parade ennemie"
     }
   ],
   "handbomb": [
