@@ -684,6 +684,17 @@ const UIManager = {
 const App = {
     async init() {
         UIManager.init();
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            try {
+                const registration = await navigator.serviceWorker.register('./sw.js');
+                console.log('Service Worker registered with scope:', registration.scope);
+            } catch (error) {
+                console.error('Service Worker registration failed:', error);
+            }
+        }
+
         const loaded = await GameState.loadData();
         if (loaded) {
             UIManager.updateCategoryList();
